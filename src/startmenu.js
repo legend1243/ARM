@@ -1,0 +1,30 @@
+import { STYLE,makeButton } from "./assets.js";
+
+export default class startmenu extends Phaser.Scene {
+    constructor() {
+        super('startmenu');
+    }
+    create() {
+        const { width, height } = this.scale;
+        const cx = width / 2;
+        this.cameras.main.setBackgroundColor('#3498db');
+
+        this.titleText = this.add.text(cx, height * 0.3, 'Apocalypse \nRescue Mission', {
+            ...STYLE, fontSize: '70px', color: '#ffffff', align: 'center', lineSpacing: 15
+        }).setOrigin(0.5).setDepth(21);
+
+        makeButton(this, cx, height * 0.75, 'START GAME', () => {
+            this.scene.start('game', { level: 1 });
+        }, { fontSize: '40px', color: '#ffffff' }).setDepth(21);
+
+        this.tweens.add({
+            targets: this.titleText,
+            scaleX: 1.1,
+            scaleY: 1.1,
+            duration: 500,
+            yoyo: true,
+            repeat: -1,
+            ease: 'Sine.easeInOut'
+        });
+    }
+}
