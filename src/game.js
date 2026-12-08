@@ -6,11 +6,11 @@ export default class game extends Phaser.Scene {
         super('game');
     }
     preload() {
-        this.load.image('ball', '../assets/image/ball.png');
+        this.load.image('ball', '../assets/image/player.png');
         this.load.image('background temp', '../assets/image/image.png')
     }
     create() {
-        this.p = new player(this, 100, 100, 'ball', 16, 50).setDepth(100);
+        this.p = new player(this, 100, 100, 'ball', 140, 200).setDepth(100);
         this.platform = new platform(this, 500, 1200, 'ball', 200, 50).setDepth(100);
         
         this.p.handleCollision(this.platform);
@@ -32,7 +32,7 @@ export default class game extends Phaser.Scene {
         fx.brightness(0.7);
         fx.hue(50,true);
         //this.cameras.main.setFollowOffset(0, 300);
-        this.p.creative_mode = true;
+        this.p.creative_mode = false;
         this.physics.world.setBounds(0, 0, 5400, 1200);
     }
     update(time, delta) {
