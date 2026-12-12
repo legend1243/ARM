@@ -28,6 +28,8 @@ export class player extends object {
         this.acceleration = 400;
         this.friction = 800;
         this.maxSpeed = 400;
+        this.invincible = 0;
+        this.invincibleTime = 600;
         this.creative_mode = false;
         this.bullet_group;
         this.shoot_interval = 400;
@@ -56,6 +58,11 @@ export class player extends object {
                 console.log(this.body.center.x, this.body.center.y);
             }
             return;
+        }
+        if (this.invincible > 0) {
+            this.invincible = Math.max(0, this.invincible - delta);
+            scene.shakeWorld(30, 0.01);
+            this.setAlpha(Math.floor(this.invincible / 80) % 2 ? 0.4 : 1);
         }
         if (keys.d.isDown) {
             this.velX++;
@@ -127,6 +134,9 @@ export class player extends object {
         b.move(this.direction);
     }
     onHit(scene, damage) {
+        if(this.creative_mode)return;
+        if (damage <= 0 || this.invincible > 0) return;
+        this.invincible = this.invincibleTime;
         this.hp -= damage;
         console.log(this.hp);
         if (this.hp <= 0) {
@@ -198,7 +208,9 @@ export class enemy extends object {
         this.body.setAllowGravity(true);
         this.body.setGravityY(600);
         this.setCollideWorldBounds(true);
-        this.sentient_level = 1;
+        this.sentient_level = 2;
+        this.dashTime = 0;
+        this.dashCooldown = 0;
         this.hp = hp;
         this.atk = 20;
         this.speed = 100;
@@ -224,7 +236,7 @@ export class enemy extends object {
         this.attackCounter += this.attackInterval;
         return this.atk;
     }
-    sentientMove(player) {
+    sentientMove(player, delta) {
         //console.log(this.sentient_level);
         switch (this.sentient_level) {
             case 0:
@@ -233,47 +245,88 @@ export class enemy extends object {
             case 1:
                 this.lessStupidMove(player);
                 break;
+            case 2:
+                this.fastMove(player,delta);
+                break;
             default:
                 break;
         }
     }
     stupidMove(player) {
         const deadzone = 6;
+        
         const dx = player.body.center.x - this.body.center.x;
+        const dir = Math.sign(dx);
+
         if (Math.abs(dx) > 1000) {
             this.setVelocityX(0);
             return;
         }
-        if (dx > deadzone) {
-            this.setVelocityX(this.speed);
-            this.setFlipX(false);
-        } else if (dx < -deadzone) {
-            this.setVelocityX(-this.speed);
-            this.setFlipX(true);
-        } else {
+         if(Math.abs(dx)<deadzone){
             this.setVelocityX(0);
+            return;
         }
+        this.setVelocityX(dir * this.speed);
+        this.setFlipX(dir>0?false:true);
     }
     lessStupidMove(player) {
         const deadzone = 6;
+        
         const dx = player.body.center.x - this.body.center.x;
         const dy = player.body.center.y - this.body.center.y;
+        const dir = Math.sign(dx);
+        
         if (Math.abs(dx) > 1000 || Math.abs(dy) > 300) {
             this.setVelocityX(0);
             return;
         }
-        if (dx > deadzone) {
-            this.setVelocityX(this.speed);
-            this.setFlipX(false);
-        } else if (dx < -deadzone) {
-            this.setVelocityX(-this.speed);
-            this.setFlipX(true);
-        } else {
+        if(Math.abs(dx)<deadzone){
             this.setVelocityX(0);
+            return;
         }
+        this.setVelocityX(dir * this.speed);
+        this.setFlipX(dir>0?false:true);
+
         const onGround = this.body.blocked.down || this.body.touching.down;
-        const hitWall = this.body.blocked.left || this.body.blocked.right
-            || this.body.touching.left || this.body.touching.right;
+        const hitWall = this.body.blocked.left || this.body.blocked.right;
+        if (onGround && (dy <= -150 || hitWall)) {
+            this.setVelocityY(-450);
+        }
+    }
+    fastMove(player, delta) {
+        const deadzone = 6;
+        const dx = player.body.center.x - this.body.center.x;
+        const dy = player.body.center.y - this.body.center.y;
+        this.dashTime = Math.max(0, this.dashTime - delta);
+        this.dashCooldown = Math.max(0, this.dashCooldown - delta);
+        const onGround = this.body.blocked.down || this.body.touching.down;
+        const hitWall = this.body.blocked.left || this.body.blocked.right;
+        const dir = Math.sign(dx);
+
+        if (this.dashTime > 0) {
+            console.log("Hi");
+            this.setVelocityX(dir * this.speed * 5);
+            return;
+        }
+        if (Math.abs(dx) < 500 && Math.abs(dx) > 250 && this.dashCooldown === 0 && onGround) {
+            this.dashTime = 400;
+            this.dashCooldown = 600;
+        }
+
+        if (Math.abs(dx) > 1000 || Math.abs(dy) > 300) {
+            this.setVelocityX(0);
+            return;
+        }
+
+        if(Math.abs(dx)<deadzone){
+            this.setVelocityX(0);
+            return;
+        }
+        this.setVelocityX(dir * this.speed);
+        this.setFlipX(dir>0?false:true);
+
+        
+            // || this.body.touching.left || this.body.touching.right;
         if (onGround && (dy <= -150 || hitWall)) {
             this.setVelocityY(-450);
         }

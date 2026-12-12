@@ -35,9 +35,11 @@ export default class game extends Phaser.Scene {
 
         this.worldContainer.add(this.rect);
 
+        this.levels = new levels(this, 1);
+
         this.corpse = new dummy(this, 100, 600, 'corpse', 350, 136).setDepth(0);
 
-        this.player = new player(this, 100, 100, 'player_left', 180, 280).setDepth(100);
+        this.player = new player(this, 100, 100, 'player_left', 180, 280).setDepth(200);
         this.player.creative_mode = false;
         this.bullet_group = this.physics.add.group();
 
@@ -49,7 +51,7 @@ export default class game extends Phaser.Scene {
         this.hp_box = this.add.rectangle(1300, 100, 50, 150, 0x0000).setDepth(1000).setScrollFactor(0);
         this.hp = this.add.rectangle(1300, 244, 44, 144, 0xff2626).setDepth(1000).setScrollFactor(0);
 
-        this.levels = new levels(this, 1);
+        
         this.worldSettings();
         this.cameraSettings();
         this.manageHits();
@@ -99,7 +101,7 @@ export default class game extends Phaser.Scene {
 
         this.enemy_group.getChildren().forEach((enemy) => {
             if (typeof enemy?.sentientMove == 'function') {
-                enemy.sentientMove(this.player);
+                enemy.sentientMove(this.player,delta);
             }
         });
         this.cooldown.height = - (this.player.shoot_interval - this.player.shoot_delay)
