@@ -1,10 +1,13 @@
 import startmenu from "./startmenu.js"
 import game from "./game.js"
 const config = {
-    type: Phaser.AUTO,
+    type: Phaser.WEBGL,
     width: 1400,
     height: 650,
     backgroundColor: '#FFFFFF',
+    fps:{
+        target: 60,
+    },
     input: {
         mouse: {
             target: window,
