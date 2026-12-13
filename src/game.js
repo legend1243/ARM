@@ -24,8 +24,6 @@ export default class game extends Phaser.Scene {
 
         this.levels = new levels(this, 1);
 
-        this.corpse = new dummy(this, 100, 600, 'corpse', 350, 136).setDepth(0);
-
         this.player = new player(this, 100, 100, 'player_left', 180, 280).setDepth(200);
         this.player.creative_mode = false;
         this.bullet_group = this.physics.add.group();

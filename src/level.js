@@ -49,10 +49,6 @@ export class levels {
         scene.worldContainer.add(scene.background);
         scene.background.setDisplaySize(scene.worldWidth, scene.worldHeight);
 
-        
-
-        this.worldWidth = 6137 / 2;
-        this.worldHeight = 1347 / 2;
         const enemies = [
             { x: 1500, y: scene.worldHeight - 100, type: 'zombie3' },
             { x: 1400, y: scene.worldHeight - 100, type: 'zombie3' },
@@ -80,16 +76,19 @@ export class levels {
     }
 
     level2(scene) {
-        this.worldWidth = 6137 / 2;
-        this.worldHeight = 1347 / 2;
+        scene.worldWidth = 6137 / 2;
+        scene.worldHeight = 1347 / 2;
+
+        scene.background = scene.add.image(0, 0, 'level 2 bg').setOrigin(0, 0).setDepth(-100);
+        scene.worldContainer.add(scene.background);
+        scene.background.setDisplaySize(scene.worldWidth, scene.worldHeight);
+
         const enemies = [
             { x: 1500, y: scene.worldHeight - 100, type: 'zombie3' },
             { x: 1400, y: scene.worldHeight - 100, type: 'zombie3' },
             { x: 1300, y: scene.worldHeight - 100, type: 'zombie3' },
             { x: 1600, y: scene.worldHeight - 100, type: 'zombie3' },
             { x: 2400, y: scene.worldHeight - 100, type: 'zombie3' },
-            { x: 2500, y: scene.worldHeight - 100, type: 'zombie3' },
-            { x: 1700, y: scene.worldHeight - 100, type: 'zombie3' }
         ];
 
         enemies.forEach(e => {
@@ -109,6 +108,8 @@ export class levels {
             volume: 0.4
         });
     }
+
+
     
 
     setEnemy(scene, x, y, type) {
