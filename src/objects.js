@@ -153,7 +153,7 @@ export class player extends object {
         this.hp -= damage;
         if (this.hp <= 0) {
             scene.shakeWorld(150, 0.15);
-            scene.scene.start('game');
+            scene.scene.start('game', { level: 1 , hp:100});
         }
     }
 }

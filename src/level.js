@@ -71,11 +71,11 @@ export class levels {
         });
 
         const dummies = [
-            { x: 300, y: scene.worldHeight - 100, texture: 'corpse' },
+            { x: 300, y: scene.worldHeight - 100, texture: 'corpse' , sx:100, sy:100},
         ];
 
         dummies.forEach(e => {
-            this.setDummy(scene, e.x, e.y, e.texture);
+            this.setDummy(scene, e.x, e.y, e.texture,e.sx,e.sy);
         });
 
         const decorations = [

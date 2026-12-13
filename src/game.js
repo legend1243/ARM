@@ -1,12 +1,14 @@
 import { player, platform, bullet, dummy, enemy } from "./objects.js";
 import { levels } from "./level.js";
-import { load_images, load_audio,playBGM,playSfx } from "./assets.js";
+import { load_images, load_audio, playBGM, playSfx } from "./assets.js";
 
 export default class game extends Phaser.Scene {
-    constructor(level,hp) {
-        super('game');
-        this.level = level;
-        this.player_hp = hp;
+    constructor() {
+        super({ key: 'game' });
+    }
+    init(data) {
+        this.level = data.level ?? 1;
+        this.player_hp = data.player_hp ?? 100;
     }
     preload() {
         load_images(this);
@@ -21,12 +23,13 @@ export default class game extends Phaser.Scene {
         this.platform_group = this.physics.add.group();
         this.enemy_array = [];
 
-        
+
 
         this.levels = new levels(this, 1);
 
         this.player = new player(this, 100, 100, 'player_left', 180, 280).setDepth(200);
         this.player.hp = this.player_hp;
+        console.log(this.player_hp);
         this.player.creative_mode = false;
         this.bullet_group = this.physics.add.group();
 
@@ -38,10 +41,10 @@ export default class game extends Phaser.Scene {
         this.cameraSettings();
         this.manageHits();
     }
-    playerUI(){
+    playerUI() {
         this.cooldown_box = this.add.rectangle(1350, 100, 50, 150, 0x0000).setDepth(1000).setScrollFactor(0);
         this.cooldown = this.add.rectangle(1350, 244, 44, 144, 0xff2626).setDepth(1000).setScrollFactor(0);
-        
+
         this.hp_box = this.add.rectangle(1300, 100, 50, 150, 0x0000).setDepth(1000).setScrollFactor(0);
         this.hp = this.add.rectangle(1300, 244, 44, 144, 0xff2626).setDepth(1000).setScrollFactor(0);
     }
@@ -52,7 +55,7 @@ export default class game extends Phaser.Scene {
         this.delta = this.delta;
         this.physics.world.setBounds(0, 0, this.worldWidth, this.worldHeight);
 
-        
+
         this.fpsText = this.add.text(12, 12, 'FPS: 0', {
             fontSize: '18px',
             color: '#00ff00',
@@ -91,12 +94,12 @@ export default class game extends Phaser.Scene {
         this.enemy_group.getChildren().forEach((enemy) => {
             if (typeof enemy?.sentientMove == 'function') {
                 enemy.sentientMove(this.player, delta);
-                if(Math.floor(Math.random()*800)==6){
-                    playSfx(this, 'zombie',{volume: 0.4});
+                if (Math.floor(Math.random() * 800) == 6) {
+                    playSfx(this, 'zombie', { volume: 0.4 });
                 }
             }
         });
-        this.bullet_group.getChildren().forEach((bullet)=>{
+        this.bullet_group.getChildren().forEach((bullet) => {
             bullet.checkOoB(this);
         });
 
@@ -104,7 +107,7 @@ export default class game extends Phaser.Scene {
             / this.player.shoot_interval * 144;
         this.hp.height = - (this.player.hp)
             / this.player.total_hp * 144;
-    
+
         const view = this.cameras.main.worldView;
         const fps = Math.round(this.game.loop.actualFps);
         this.fpsText.setText(`FPS: ${fps}`);
@@ -137,14 +140,14 @@ export default class game extends Phaser.Scene {
         const damage = bullet.onHit();
         if (typeof enemy?.onHit !== 'function') return;
         const heal = enemy.onHit(this, damage);
-        this.player.hp += heal?heal:0;
+        this.player.hp += heal ? heal : 0;
     }
     handlePlayerHit(a, b) {
         const enemy = this.enemy_group.contains(a) ? a : b;
         const player = this.enemy_group.contains(a) ? b : a;
         if (!enemy.active || !player.active) return;
         const damage = enemy.attack(this.delta);
-        
+
         player.onHit(this, damage);
     }
 

@@ -25,7 +25,7 @@ const config = {
     scene: [
         startmenu,
         game,
-        //lift,
+        lift,
         // gameover,
         // leaderboard
     ]
