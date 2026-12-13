@@ -10,6 +10,33 @@ export class levels {
             case 2:
                 this.level2(scene);
                 break;
+            case 3:
+                this.level3(scene);
+                break;
+            case 4:
+                this.level4(scene);
+                break;
+            case 5:
+                this.level5(scene);
+                break;
+            case 6:
+                this.level6(scene);
+                break;
+            case 7:
+                this.level7(scene);
+                break;
+            case 8:
+                this.level8(scene);
+                break;
+            case 9:
+                this.level9(scene);
+                break;
+            case 10:
+                this.level10(scene);
+                break;
+            case 11:
+                this.level11(scene);
+                break;
             default:
                 break;
         }
