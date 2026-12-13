@@ -42,8 +42,8 @@ export class levels {
         }
     }
     level1(scene) {
-        this.worldWidth = 6137 / 2;
-        this.worldHeight = 1347 / 2;
+        this.worldWidth = 6137 / 4;
+        this.worldHeight = 1347 / 4;
         const enemies = [
             { x: 1500, y: scene.worldHeight - 100, type: 'zombie3' },
             { x: 1400, y: scene.worldHeight - 100, type: 'zombie3' },
@@ -71,6 +71,7 @@ export class levels {
             volume: 0.4
         });
     }
+    
 
     setEnemy(scene, x, y, type) {
         scene.enemy_array = scene.enemy_array || [];
