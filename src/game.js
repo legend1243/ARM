@@ -26,7 +26,7 @@ export default class game extends Phaser.Scene {
 
 
 
-        this.levels = new levels(this, 1);
+        this.levels = new levels(this, 2);
 
         this.player = new player(this, 100, 100, 'player_left', 180, 280).setDepth(200);
         this.player.hp = this.player_hp;
@@ -59,7 +59,7 @@ export default class game extends Phaser.Scene {
 
         this.fpsText = this.add.text(12, 12, 'FPS: 0', {
             fontSize: '18px',
-            color: '#00ff00',
+            color: '#ffffff',
             backgroundColor: '#000000',
             padding: { x: 6, y: 4 }
         }).setScrollFactor(0);
