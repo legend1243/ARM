@@ -1,3 +1,5 @@
+import { playSfx } from "./assets.js";
+
 class object extends Phaser.Physics.Arcade.Image {
     constructor(scene, x, y, texture, sizeX = 16, sizeY = 16, displayFactor = 1) {
         super(scene, x, y, texture);
@@ -34,6 +36,7 @@ export class player extends object {
         this.bullet_group;
         this.shoot_interval = 400;
         this.shoot_delay = this.shoot_interval;
+        this.reloadSoundPlayed = false;
         this.setCollideWorldBounds(true);
         this.setVelocity(0, 0);
     }
@@ -73,13 +76,21 @@ export class player extends object {
             this.direction = -1;
         }
         if (keys.space.isDown && this.shoot_delay == 0) {
+            playSfx(scene, 'shot',{volume: 0.4});
             this.shoot(scene);
             this.shoot_delay = this.shoot_interval;
+            this.reloadSoundPlayed = false;
+
         }
         if (keys.w.isDown && this.body.blocked.down) {
+            playSfx(scene, 'jump',{volume: 0.4});
             this.setVelocityY(-500);
         }
         if (this.shoot_delay > 0 && keys.space.isUp) {
+            if (!this.reloadSoundPlayed && this.shoot_delay <= 200) {
+                playSfx(scene, 'reload',{volume: 0.4});
+                this.reloadSoundPlayed = true;
+            }
             this.shoot_delay = Math.max(0, this.shoot_delay - delta);
         }
     }
@@ -134,11 +145,10 @@ export class player extends object {
         b.move(this.direction);
     }
     onHit(scene, damage) {
-        if(this.creative_mode)return;
+        if (this.creative_mode) return;
         if (damage <= 0 || this.invincible > 0) return;
         this.invincible = this.invincibleTime;
         this.hp -= damage;
-        console.log(this.hp);
         if (this.hp <= 0) {
             scene.shakeWorld(150, 0.15);
             scene.scene.start('game');
@@ -182,6 +192,17 @@ export class platform extends object {
     }
 }
 
+export class decoration extends object {
+    constructor(scene, x, y, texture, sizeX, sizeY) {
+        super(scene, x, y, texture, sizeX, sizeY, 1);
+        this.body.setImmovable(true);
+        this.body.setAllowGravity(false);
+        this.setVelocity(0, 0);
+        this.body.moves = false;
+
+    }
+}
+
 export class dummy extends object {
     constructor(scene, x, y, texture, sizeX, sizeY) {
         super(scene, x, y, texture, sizeX, sizeY, 1);
@@ -208,9 +229,11 @@ export class enemy extends object {
         this.body.setAllowGravity(true);
         this.body.setGravityY(600);
         this.setCollideWorldBounds(true);
-        this.sentient_level = 2;
+
+        this.sentient_level = 0;
         this.dashTime = 0;
         this.dashCooldown = 0;
+        this.total_hp = hp;
         this.hp = hp;
         this.atk = 20;
         this.speed = 100;
@@ -219,12 +242,14 @@ export class enemy extends object {
     }
     onHit(scene, damage) {
         this.hp -= damage;
-        console.log(this.hp);
+        const hp = this.total_hp;
         if (this.hp <= 0) {
             scene.shakeWorld(150, 0.15);
             scene.enemy_group.remove(this);
             this.destroy();
+            return hp / 10;
         }
+        return 0;
     }
     attack(delta) {
         this.attackCounter -= delta;
@@ -232,7 +257,7 @@ export class enemy extends object {
         if (this.attackCounter > 0) {
             return 0;
         }
-
+        
         this.attackCounter += this.attackInterval;
         return this.atk;
     }
@@ -246,7 +271,7 @@ export class enemy extends object {
                 this.lessStupidMove(player);
                 break;
             case 2:
-                this.fastMove(player,delta);
+                this.fastMove(player, delta);
                 break;
             default:
                 break;
@@ -254,38 +279,38 @@ export class enemy extends object {
     }
     stupidMove(player) {
         const deadzone = 6;
-        
+
         const dx = player.body.center.x - this.body.center.x;
         const dir = Math.sign(dx);
 
-        if (Math.abs(dx) > 1000) {
+        if (Math.abs(dx) > 1200) {
             this.setVelocityX(0);
             return;
         }
-         if(Math.abs(dx)<deadzone){
+        if (Math.abs(dx) < deadzone) {
             this.setVelocityX(0);
             return;
         }
-        this.setVelocityX(dir * this.speed);
-        this.setFlipX(dir>0?false:true);
+        this.setVelocityX(dir * this.speed + Math.random() * 10);
+        this.setFlipX(dir > 0 ? false : true);
     }
     lessStupidMove(player) {
         const deadzone = 6;
-        
+
         const dx = player.body.center.x - this.body.center.x;
         const dy = player.body.center.y - this.body.center.y;
         const dir = Math.sign(dx);
-        
-        if (Math.abs(dx) > 1000 || Math.abs(dy) > 300) {
+
+        if (Math.abs(dx) > 1200 || Math.abs(dy) > 300) {
             this.setVelocityX(0);
             return;
         }
-        if(Math.abs(dx)<deadzone){
+        if (Math.abs(dx) < deadzone) {
             this.setVelocityX(0);
             return;
         }
-        this.setVelocityX(dir * this.speed);
-        this.setFlipX(dir>0?false:true);
+        this.setVelocityX(dir * this.speed + Math.random() * 10);
+        this.setFlipX(dir > 0 ? false : true);
 
         const onGround = this.body.blocked.down || this.body.touching.down;
         const hitWall = this.body.blocked.left || this.body.blocked.right;
@@ -313,20 +338,20 @@ export class enemy extends object {
             this.dashCooldown = 600;
         }
 
-        if (Math.abs(dx) > 1000 || Math.abs(dy) > 300) {
+        if (Math.abs(dx) > 1200 || Math.abs(dy) > 300) {
             this.setVelocityX(0);
             return;
         }
 
-        if(Math.abs(dx)<deadzone){
+        if (Math.abs(dx) < deadzone) {
             this.setVelocityX(0);
             return;
         }
-        this.setVelocityX(dir * this.speed);
-        this.setFlipX(dir>0?false:true);
+        this.setVelocityX(dir * this.speed + Math.random() * 10);
+        this.setFlipX(dir > 0 ? false : true);
 
-        
-            // || this.body.touching.left || this.body.touching.right;
+
+        // || this.body.touching.left || this.body.touching.right;
         if (onGround && (dy <= -150 || hitWall)) {
             this.setVelocityY(-450);
         }

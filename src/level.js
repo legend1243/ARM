@@ -1,5 +1,5 @@
-import { player, platform, bullet, dummy, enemy } from "./objects.js";
-
+import { player, platform, bullet, dummy, enemy,decoration } from "./objects.js";
+import { playBGM } from "./assets.js";
 export class levels {
     constructor(scene, level_id) {
         this.level_id = level_id;
@@ -18,9 +18,9 @@ export class levels {
         this.worldWidth = 6137 / 2;
         this.worldHeight = 1347 / 2;
         const enemies = [
-            // { x: 500, y: scene.worldHeight - 100, type: 'zombie1' },
-            // { x: 600, y: scene.worldHeight - 100, type: 'zombie1' },
-            { x: 1300, y: scene.worldHeight - 500, type: 'zombie1' }
+            { x: 1500, y: scene.worldHeight - 100, type: 'zombie1' },
+            { x: 1400, y: scene.worldHeight - 100, type: 'zombie1' },
+            { x: 1300, y: scene.worldHeight - 500, type: 'zombie2' }
         ];
 
         enemies.forEach(e => {
@@ -33,17 +33,29 @@ export class levels {
         platforms.forEach(p=>{
             this.setPlatform(scene, p.x,p.y,p.type);
         });
+
+        //bgm
+        playBGM(scene,'elevator_music',{
+            loop:true,
+            volume: 0.4
+        });
     }
 
     setEnemy(scene, x, y, type) {
         scene.enemy_array = scene.enemy_array || [];
+        let e;
         switch (type) {
             case 'zombie1':
-                const e = new enemy(scene, x, y, 'zombie', 156, 280, 100).setDepth(100);
+                e = new enemy(scene, x, y, 'zombie', 156, 280, 100).setDepth(100);
                 e.atk = 20;
+                e.sentient_level = 0;
                 scene.enemy_array.push(e);
                 break;
-
+            case 'zombie2':
+                e = new enemy(scene, x, y, 'zombie', 156, 280, 150).setDepth(100);
+                e.atk = 30;
+                e.sentient_level = 1;
+                scene.enemy_array.push(e);
             default:
                 break;
         }
@@ -59,5 +71,24 @@ export class levels {
             default:
                 break;
         }
+    }
+    setDecoration(scene,x,y,texture,sx,sy){
+        scene.decoration_array = scene.decoration_array || [];
+        const e = new decoration(scene, x, y, texture, sx,sy).setDepth(0);
+        scene.decoration_array.push(e);
+    }
+    setDummy(scene,x,y,texture,sx,sy){
+        scene.dummy_array = scene.dummy_array || [];
+        const e = new dummy(scene, x, y, texture, sx,sy).setDepth(0);
+        scene.dummy_array.push(e);
+    }
+
+    setLights(scene, x,y,sx,sy,hue = 0xc4cfff){
+        scene.beam_array = scene.beam_array || [];
+        const beam = scene.add.triangle(x, y, 0, 0, -sx/2, sy, sx/2, sy, hue)
+            .setOrigin(0, 0)
+            .setBlendMode(Phaser.BlendModes.ADD)
+            .setAlpha(0.1)
+            .setDepth(1000);
     }
 }

@@ -1,5 +1,6 @@
 import { player, platform, bullet, dummy, enemy } from "./objects.js";
 import { levels } from "./level.js";
+import { load_images, load_audio,playBGM,playSfx } from "./assets.js";
 
 export default class game extends Phaser.Scene {
 
@@ -8,18 +9,8 @@ export default class game extends Phaser.Scene {
         this.level = level;
     }
     preload() {
-        this.load.image('ball', '../assets/image/ball.png');
-        this.load.image('background temp', '../assets/image/level 1/level 1 bg.png')
-        this.load.image('player_left', '../assets/image/player_left.png');
-        this.load.image('player_right', '../assets/image/player_right.png');
-        this.load.image('playerarm1', '../assets/image/playerarm1.png');
-        this.load.image('playerarm2', '../assets/image/playerarm2.png');
-        this.load.image('playergun', '../assets/image/playergun.png');
-        this.load.image('table1', '../assets/image/level 2/table 1.png');
-        this.load.image('oldscientist', '../assets/image/oldscientist.png');
-        this.load.image('corpse', '../assets/image/level 1/corpse.png');
-        this.load.image('zombie', '../assets/image/enemy.png');
-        this.load.audio('shoot', '../assets/audio/shot.mp3');
+        load_images(this);
+        load_audio(this);
     }
     create() {
         this.worldWidth = 6137 / 2;
@@ -46,16 +37,18 @@ export default class game extends Phaser.Scene {
 
         this.player.bullet_group = this.bullet_group;
 
+        this.playerUI();
+
+        this.worldSettings();
+        this.cameraSettings();
+        this.manageHits();
+    }
+    playerUI(){
         this.cooldown_box = this.add.rectangle(1350, 100, 50, 150, 0x0000).setDepth(1000).setScrollFactor(0);
         this.cooldown = this.add.rectangle(1350, 244, 44, 144, 0xff2626).setDepth(1000).setScrollFactor(0);
 
         this.hp_box = this.add.rectangle(1300, 100, 50, 150, 0x0000).setDepth(1000).setScrollFactor(0);
         this.hp = this.add.rectangle(1300, 244, 44, 144, 0xff2626).setDepth(1000).setScrollFactor(0);
-
-        
-        this.worldSettings();
-        this.cameraSettings();
-        this.manageHits();
     }
     worldSettings() {
         this.physics.add.collider(this.player, this.platform_group);
@@ -78,8 +71,8 @@ export default class game extends Phaser.Scene {
         const colorMatrix =
             this.worldContainer.filters.internal.addColorMatrix();
 
-        colorMatrix.colorMatrix.brightness(0.7);
-        colorMatrix.colorMatrix.hue(50, true);
+        colorMatrix.colorMatrix.brightness(0.4);
+        //colorMatrix.colorMatrix.hue(50, true);
 
         this.keys = this.input.keyboard.addKeys({
             w: Phaser.Input.Keyboard.KeyCodes.W,
@@ -102,7 +95,7 @@ export default class game extends Phaser.Scene {
 
         this.enemy_group.getChildren().forEach((enemy) => {
             if (typeof enemy?.sentientMove == 'function') {
-                enemy.sentientMove(this.player,delta);
+                enemy.sentientMove(this.player, delta);
             }
         });
         this.cooldown.height = - (this.player.shoot_interval - this.player.shoot_delay)
@@ -121,6 +114,12 @@ export default class game extends Phaser.Scene {
             null, this
         );
         this.physics.add.overlap(
+            this.platform_group,
+            this.bullet_group,
+            this.handleBulletHitEnemy,
+            null, this
+        );
+        this.physics.add.overlap(
             this.enemy_group,
             this.player,
             this.handlePlayerHit,
@@ -133,13 +132,16 @@ export default class game extends Phaser.Scene {
         if (!bullet.active || !enemy.active) return;
         if (typeof bullet?.onHit !== 'function') return;
         const damage = bullet.onHit();
-        enemy.onHit(this, damage);
+        if (typeof enemy?.onHit !== 'function') return;
+        const heal = enemy.onHit(this, damage);
+        this.player.hp += heal;
     }
     handlePlayerHit(a, b) {
         const enemy = this.enemy_group.contains(a) ? a : b;
         const player = this.enemy_group.contains(a) ? b : a;
         if (!enemy.active || !player.active) return;
         const damage = enemy.attack(this.delta);
+        playSfx(this, 'zombie',{volume: 0.4});
         player.onHit(this, damage);
     }
 
