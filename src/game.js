@@ -3,7 +3,6 @@ import { levels } from "./level.js";
 import { load_images, load_audio,playBGM,playSfx } from "./assets.js";
 
 export default class game extends Phaser.Scene {
-
     constructor(level) {
         super('game');
         this.level = level;

@@ -42,6 +42,7 @@ export class levels {
         }
     }
     level1(scene) {
+<<<<<<< HEAD
         scene.worldWidth = 6137 / 2;
         scene.worldHeight = 1347 / 2;
 
@@ -50,6 +51,39 @@ export class levels {
         scene.background.setDisplaySize(scene.worldWidth, scene.worldHeight);
 
         
+=======
+        this.worldWidth = 6137 / 2;
+        this.worldHeight = 1347 / 2;
+        const enemies = [
+            { x: 1500, y: scene.worldHeight - 100, type: 'zombie3' },
+            { x: 1400, y: scene.worldHeight - 100, type: 'zombie3' },
+            { x: 1300, y: scene.worldHeight - 100, type: 'zombie3' },
+            { x: 1600, y: scene.worldHeight - 100, type: 'zombie3' },
+            { x: 2400, y: scene.worldHeight - 100, type: 'zombie3' },
+        ];
+
+        enemies.forEach(e => {
+            this.setEnemy(scene, e.x, e.y, e.type);
+        });
+
+        const platforms = [
+            //d{ x: 1000, y: scene.worldHeight, type: 'table 1' }
+        ];
+        platforms.forEach(p=>{
+            this.setPlatform(scene, p.x,p.y,p.type);
+        });
+
+        //bgm
+        playBGM(scene,'elevator_music',{
+            loop:true,
+            volume: 0.4
+        });
+    }
+
+    level2(scene) {
+        this.worldWidth = 6137 / 2;
+        this.worldHeight = 1347 / 2;
+>>>>>>> dc5fc37 (updates)
         const enemies = [
             { x: 1500, y: scene.worldHeight - 100, type: 'zombie3' },
             { x: 1400, y: scene.worldHeight - 100, type: 'zombie3' },
