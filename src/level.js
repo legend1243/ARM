@@ -67,23 +67,23 @@ export class levels {
             //d{ x: 1000, y: scene.worldHeight, type: 'table 1' }
         ];
         platforms.forEach(p=>{
-            this.setPlatform(scene, p.x,p.y,p.type);
+            this.setPlatform(scene, p.x,p.y,p.texture, p.sx, p.sy);
         });
 
         const dummies = [
-            { x: 300, y: scene.worldHeight - 100, texture: 'corpse' , sx:100, sy:100},
+            { x: 300, y: scene.worldHeight - 100, texture: 'corpse' },
         ];
 
         dummies.forEach(e => {
-            this.setDummy(scene, e.x, e.y, e.texture,e.sx,e.sy);
+            this.setDummy(scene, e.x, e.y, e.texture);
         });
 
         const decorations = [
-            { x: 100, y: scene.worldHeight - 100, texture: 'table1' },
+            { x: 700, y: scene.worldHeight - 150, texture: 'table1', sx: 380, sy: 245},
         ];
 
         decorations.forEach(e => {
-            this.setDecoration(scene, e.x, e.y, e.texture);
+            this.setDecoration(scene, e.x, e.y, e.texture, e.sx, e.sy);
         });
         //bgm
         playBGM(scene,'elevator_music',{
@@ -116,7 +116,7 @@ export class levels {
             //d{ x: 1000, y: scene.worldHeight, type: 'table 1' }
         ];
         platforms.forEach(p=>{
-            this.setPlatform(scene, p.x,p.y,p.type);
+            this.setPlatform(scene, p.x,p.y,p.texture, p.sx, p.sy);
         });
 
         //bgm
@@ -155,17 +155,10 @@ export class levels {
                 break;
         }
     }
-    setPlatform(scene, x, y, type) {
+    setPlatform(scene, x, y, texture, sx, sy) {
         scene.platform_array = scene.platform_array || [];
-        switch (type) {
-            case 'table 1':
-                const e = new platform(scene, x, y, 'table1', 400, 300).setDepth(100);
-                scene.platform_array.push(e);
-                break;
-
-            default:
-                break;
-        }
+        const e = new platform(scene, x, y, texture, sx,sy).setDepth(0);
+        scene.platform_array.push(e);
     }
     setDecoration(scene,x,y,texture,sx,sy){
         scene.decoration_array = scene.decoration_array || [];
