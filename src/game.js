@@ -21,11 +21,7 @@ export default class game extends Phaser.Scene {
         this.platform_group = this.physics.add.group();
         this.enemy_array = [];
 
-
-        this.rect = this.add.image(0, 0, 'background temp').setOrigin(0, 0).setDepth(-100);
-
-
-        this.worldContainer.add(this.rect);
+        
 
         this.levels = new levels(this, 1);
 
@@ -57,7 +53,7 @@ export default class game extends Phaser.Scene {
         this.delta = this.delta;
         this.physics.world.setBounds(0, 0, this.worldWidth, this.worldHeight);
 
-        this.rect.setDisplaySize(this.worldWidth, this.worldHeight);
+        
         this.fpsText = this.add.text(12, 12, 'FPS: 0', {
             fontSize: '18px',
             color: '#00ff00',

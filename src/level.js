@@ -42,8 +42,14 @@ export class levels {
         }
     }
     level1(scene) {
-        this.worldWidth = 6137 / 2;
-        this.worldHeight = 1347 / 2;
+        scene.worldWidth = 6137 / 2;
+        scene.worldHeight = 1347 / 2;
+
+        scene.background = scene.add.image(0, 0, 'background temp').setOrigin(0, 0).setDepth(-100);
+        scene.worldContainer.add(scene.background);
+        scene.background.setDisplaySize(scene.worldWidth, scene.worldHeight);
+
+        
         const enemies = [
             { x: 1500, y: scene.worldHeight - 100, type: 'zombie3' },
             { x: 1400, y: scene.worldHeight - 100, type: 'zombie3' },
