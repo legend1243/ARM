@@ -58,11 +58,10 @@ export class levels {
         ];
 
         enemies.forEach(e => {
-            this.setEnemy(scene, e.x, e.y, e.type, e.sx, e.sy);
+            this.setEnemy(scene, e.x, e.y, e.type);
         });
 
-        
-
+    
         const platforms = [
             //d{ x: 1000, y: scene.worldHeight, type: 'table 1' }
         ];
@@ -71,7 +70,7 @@ export class levels {
         });
 
         const dummies = [
-            { x: 300, y: scene.worldHeight - 100, texture: 'corpse' },
+            { x: 300, y: scene.worldHeight - 100, texture: 'corpse', sx: 280, sy: 135 },
         ];
 
         dummies.forEach(e => {
