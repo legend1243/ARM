@@ -19,6 +19,7 @@ export default class game extends Phaser.Scene {
         this.load.image('oldscientist', '../assets/image/oldscientist.png');
         this.load.image('corpse', '../assets/image/level 1/corpse.png');
         this.load.image('zombie', '../assets/image/enemy.png');
+        this.load.audio('shoot', '../assets/audio/shot.mp3');
     }
     create() {
         this.worldWidth = 6137 / 2;
