@@ -1,13 +1,107 @@
 export function load_images(scene) {
-    scene.load.image('ball', '../assets/image/ball.png');
-    scene.load.image('background temp', '../assets/image/level 1/level 1 bg.png')
     scene.load.image('player_left', '../assets/image/player_left.png');
     scene.load.image('player_right', '../assets/image/player_right.png');
-    scene.load.image('table1', '../assets/image/level 2/table 1.png');
     scene.load.image('oldscientist', '../assets/image/oldscientist.png');
-    scene.load.image('corpse', '../assets/image/level 1/corpse.png');
+    scene.load.image('femalescientist', '../assets/image/female scientist.png');
+    scene.load.image('malescientist', '../assets/image/malescientist.png');
     scene.load.image('zombie', '../assets/image/enemy.png');
-    scene.load.audio('shoot', '../assets/audio/shot.mp3');
+    scene.load.image('ball', '../assets/image/ball.png');
+
+    //level 1
+    scene.load.image('blood', '../assets/image/level 1/blood.png');
+    scene.load.image('corpse', '../assets/image/level 1/corpse.png');
+    scene.load.image('door', '../assets/image/level 1/door.png');
+    scene.load.image('background temp', '../assets/image/level 1/level 1 bg.png');
+    scene.load.image('logo', '../assets/image/level 1/logo.png');
+    scene.load.image('reception table', '../assets/image/level 1/reception table.png');
+    scene.load.image('restroom', '../assets/image/level 1/restroom.png');
+
+    //level 2
+    scene.load.image('table1', '../assets/image/level 2/table 1.png');
+    scene.load.image('big table', '../assets/image/level 2/big table.png');
+    scene.load.image('clock', '../assets/image/level 2/clock.png');
+    scene.load.image('door lock', '../assets/image/level 2/door lock.png');
+    scene.load.image('door', '../assets/image/level 2/door.png');
+    scene.load.image('landyard', '../assets/image/level 2/landyard.png');
+    scene.load.image('level 2 bg', '../assets/image/level 2/level 2 bg.png');
+    scene.load.image('plant', '../assets/image/level 2/plant.png');
+    scene.load.image('printer', '../assets/image/level 2/printer.png');
+    scene.load.image('restricted access', '../assets/image/level 2/restricted access.png');
+    scene.load.image('spill', '../assets/image/level 2/spill.png');
+    scene.load.image('table 2', '../assets/image/level 2/table 2.png');
+
+    //level 3
+    scene.load.image('level 3 bg', '../assets/image/level 3/level 3 bg.png')
+    scene.load.image('chairs', '../assets/image/level 3/chairs.png');
+    scene.load.image('cafeteria table', '../assets/image/level 3/cafeteria table.png');
+    scene.load.image('door lock', '../assets/image/level 3/door lock.png');
+    scene.load.image('door', '../assets/image/level 3/door.png');
+    scene.load.image('kitchen', '../assets/image/level 3/kitchen.png');
+
+    //level 4
+    scene.load.image('blackboard', '../assets/image/level 4/blackboard.png');
+    scene.load.image('book', '../assets/image/level 4/book.png');
+    scene.load.image('door lock', '../assets/image/level 4/door lock.png');
+    scene.load.image('door', '../assets/image/level 4/door.png');
+    scene.load.image('level 4 bg', '../assets/image/level 4/level 4 bg.png');
+    scene.load.image('restricted access', '../assets/image/level 4/restricted access.png');
+
+    //level 5
+    scene.load.image('level 5 bg', '../assets/image/level 5/level 5 bg.png');
+    scene.load.image('blood', '../assets/image/level 5/blood.png');
+    scene.load.image('door lock', '../assets/image/level 5/door lock.png');
+    scene.load.image('door', '../assets/image/level 5/door.png');
+    scene.load.image('restricted access', '../assets/image/level 5/restricted access.png');
+    scene.load.image('table', '../assets/image/level 5/table.png');
+    scene.load.image('window', '../assets/image/level 5/window.png');
+
+    //level 6
+    scene.load.image('level 6 bg', '../assets/image/level 6/level 6 bg.png');
+    scene.load.image('door lock', '../assets/image/level 6/door lock.png');
+    scene.load.image('door', '../assets/image/level 6/door.png');
+    scene.load.image('server', '../assets/image/level 6/server.png');
+    scene.load.image('electrical box', '../assets/image/level 6/electrical box.png');
+    scene.load.image('electrical staff only', '../assets/image/level 6/electrical staff only.png');
+    scene.load.image('power indicator', '../assets/image/level 6/power indicator.png');
+
+    //level 7
+    scene.load.image('level 7 bg', '../assets/image/level 7/level 7 bg.png');
+    scene.load.image('door lock', '../assets/image/level 7/door lock.png');
+    scene.load.image('door', '../assets/image/level 7/door.png');
+    scene.load.image('rack 1', '../assets/image/level 7/rack 1.png');
+    scene.load.image('rack 2', '../assets/image/level 7/rack 2.png');
+    scene.load.image('storeroom', '../assets/image/level 7/storeroom.png');
+
+    //level 8
+    scene.load.image('level 8 bg', '../assets/image/level 8/level 8 bg.png');
+    scene.load.image('door lock', '../assets/image/level 8/door lock.png');
+    scene.load.image('door', '../assets/image/level 8/door.png');
+    scene.load.image('breeder 1', '../assets/image/level 8/breeder 1.png');
+    scene.load.image('breeder 2', '../assets/image/level 8/breeder 2.png');
+    scene.load.image('samples', '../assets/image/level 8/samples.png');
+    scene.load.image('rack', '../assets/image/level 8/rack.png');
+    scene.load.image('corpse lvl 8', '../assets/image/level 8/corpse.png');
+
+    //level 9
+    scene.load.image('level 9 bg', '../assets/image/level 9/level 9 bg.png');
+    scene.load.image('door lock', '../assets/image/level 9/door lock.png');
+    scene.load.image('door', '../assets/image/level 9/door.png');
+    scene.load.image('printer', '../assets/image/level 9/printer.png');
+    scene.load.image('storeroom', '../assets/image/level 9/storeroom.png');
+    scene.load.image('table', '../assets/image/level 9/table.png');
+    scene.load.image('water dispenser', '../assets/image/level 9/water dispenser.png');
+
+    //level 10
+    scene.load.image('level 10 bg', '../assets/image/level 10/level 10 bg.png');
+    scene.load.image('chart', '../assets/image/level 10/chart.png');
+    scene.load.image('plant', '../assets/image/level 10/plant.png');
+    scene.load.image('table', '../assets/image/level 10/table.png');
+    scene.load.image('founder', '../assets/image/founder.png');
+
+    //level 11
+    scene.load.image('level 11 bg', '../assets/image/level 11/level 11 bg.png');
+    scene.load.image('helicopter', '../assets/image/level 11/helicopter.png');
+    
 }
 
 export function load_audio(scene) {
