@@ -58,7 +58,7 @@ export class levels {
         ];
 
         enemies.forEach(e => {
-            this.setEnemy(scene, e.x, e.y, e.type);
+            this.setEnemy(scene, e.x, e.y, e.type, e.sx, e.sy);
         });
 
         
@@ -75,7 +75,7 @@ export class levels {
         ];
 
         dummies.forEach(e => {
-            this.setDummy(scene, e.x, e.y, e.texture);
+            this.setDummy(scene, e.x, e.y, e.texture, e.sx, e.sy);
         });
 
         const decorations = [
