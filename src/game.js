@@ -46,7 +46,7 @@ export default class game extends Phaser.Scene {
     playerUI(){
         this.cooldown_box = this.add.rectangle(1350, 100, 50, 150, 0x0000).setDepth(1000).setScrollFactor(0);
         this.cooldown = this.add.rectangle(1350, 244, 44, 144, 0xff2626).setDepth(1000).setScrollFactor(0);
-
+        
         this.hp_box = this.add.rectangle(1300, 100, 50, 150, 0x0000).setDepth(1000).setScrollFactor(0);
         this.hp = this.add.rectangle(1300, 244, 44, 144, 0xff2626).setDepth(1000).setScrollFactor(0);
     }
@@ -92,16 +92,24 @@ export default class game extends Phaser.Scene {
         this.player.handleInput(this, this.keys, delta);
         this.player.handleTexture();
         this.player.move(delta);
-
+        //console.log(this.enemy_group.getLength());
         this.enemy_group.getChildren().forEach((enemy) => {
             if (typeof enemy?.sentientMove == 'function') {
                 enemy.sentientMove(this.player, delta);
+                if(Math.floor(Math.random()*800)==6){
+                    playSfx(this, 'zombie',{volume: 0.4});
+                }
             }
         });
+        this.bullet_group.getChildren().forEach((bullet)=>{
+            bullet.checkOoB(this);
+        });
+
         this.cooldown.height = - (this.player.shoot_interval - this.player.shoot_delay)
             / this.player.shoot_interval * 144;
         this.hp.height = - (this.player.hp)
             / this.player.total_hp * 144;
+    
         const view = this.cameras.main.worldView;
         const fps = Math.round(this.game.loop.actualFps);
         this.fpsText.setText(`FPS: ${fps}`);
@@ -134,14 +142,14 @@ export default class game extends Phaser.Scene {
         const damage = bullet.onHit();
         if (typeof enemy?.onHit !== 'function') return;
         const heal = enemy.onHit(this, damage);
-        this.player.hp += heal;
+        this.player.hp += heal?heal:0;
     }
     handlePlayerHit(a, b) {
         const enemy = this.enemy_group.contains(a) ? a : b;
         const player = this.enemy_group.contains(a) ? b : a;
         if (!enemy.active || !player.active) return;
         const damage = enemy.attack(this.delta);
-        playSfx(this, 'zombie',{volume: 0.4});
+        
         player.onHit(this, damage);
     }
 

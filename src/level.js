@@ -45,9 +45,13 @@ export class levels {
         this.worldWidth = 6137 / 2;
         this.worldHeight = 1347 / 2;
         const enemies = [
-            { x: 1500, y: scene.worldHeight - 100, type: 'zombie1' },
-            { x: 1400, y: scene.worldHeight - 100, type: 'zombie1' },
-            { x: 1300, y: scene.worldHeight - 500, type: 'zombie2' }
+            { x: 1500, y: scene.worldHeight - 100, type: 'zombie3' },
+            { x: 1400, y: scene.worldHeight - 100, type: 'zombie3' },
+            { x: 1300, y: scene.worldHeight - 100, type: 'zombie3' },
+            { x: 1600, y: scene.worldHeight - 100, type: 'zombie3' },
+            { x: 2400, y: scene.worldHeight - 100, type: 'zombie3' },
+            { x: 2500, y: scene.worldHeight - 100, type: 'zombie3' },
+            { x: 1700, y: scene.worldHeight - 100, type: 'zombie3' }
         ];
 
         enemies.forEach(e => {
@@ -55,7 +59,7 @@ export class levels {
         });
 
         const platforms = [
-            { x: 1000, y: scene.worldHeight, type: 'table 1' }
+            //d{ x: 1000, y: scene.worldHeight, type: 'table 1' }
         ];
         platforms.forEach(p=>{
             this.setPlatform(scene, p.x,p.y,p.type);
@@ -83,6 +87,13 @@ export class levels {
                 e.atk = 30;
                 e.sentient_level = 1;
                 scene.enemy_array.push(e);
+                break;
+            case 'zombie3':
+                e = new enemy(scene, x, y, 'zombie', 156, 280, 250).setDepth(100);
+                e.atk = 60;
+                e.sentient_level = 2;
+                scene.enemy_array.push(e);
+                break;
             default:
                 break;
         }

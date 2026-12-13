@@ -76,19 +76,19 @@ export class player extends object {
             this.direction = -1;
         }
         if (keys.space.isDown && this.shoot_delay == 0) {
-            playSfx(scene, 'shot',{volume: 0.4});
+            playSfx(scene, 'shot', { volume: 0.2 });
             this.shoot(scene);
             this.shoot_delay = this.shoot_interval;
             this.reloadSoundPlayed = false;
 
         }
         if (keys.w.isDown && this.body.blocked.down) {
-            playSfx(scene, 'jump',{volume: 0.4});
+            playSfx(scene, 'jump', { volume: 0.2 });
             this.setVelocityY(-500);
         }
         if (this.shoot_delay > 0 && keys.space.isUp) {
             if (!this.reloadSoundPlayed && this.shoot_delay <= 200) {
-                playSfx(scene, 'reload',{volume: 0.4});
+                playSfx(scene, 'reload', { volume: 0.2 });
                 this.reloadSoundPlayed = true;
             }
             this.shoot_delay = Math.max(0, this.shoot_delay - delta);
@@ -134,13 +134,15 @@ export class player extends object {
         const centerX = this.body.center.x;
         const centerY = this.body.center.y;
         const offX = 50;
-        let b = new bullet(scene, centerX + offX * this.direction, centerY, 'ball', 16, 16);
+        let b;
         if (this.bullet_group.getLength() < 100) {
+            b = new bullet(scene, centerX + offX * this.direction, centerY, 'ball', 16, 16);
             this.bullet_group.add(b);
             //console.log(this.bullet_group.getLength());
         }
         else {
             console.log("Bullet count hit max");
+            return;
         }
         b.move(this.direction);
     }
@@ -168,11 +170,21 @@ export class bullet extends object {
         this.speed = 1000;
     }
     move(direction) {
-        if (Math.abs(this.posori - this.x) > 1000) { this.onHit() }
+        
         this.direction = direction;
         this.setVelocityX(direction * this.speed);
     }
-
+    checkOoB(scene){
+        const view = scene.cameras.main.worldView;
+        const isOffScreen =
+            this.body.x < view.left ||
+            this.body.x> view.right ||
+            this.body.y < view.top ||
+            this.body.y > view.bottom;
+        if (Math.abs(this.posori - this.x) > 1000 || isOffScreen) {
+            this.onHit();
+        }
+    }
     onHit() {
         const dmg = this.damage;
         this.destroy();
@@ -257,7 +269,7 @@ export class enemy extends object {
         if (this.attackCounter > 0) {
             return 0;
         }
-        
+
         this.attackCounter += this.attackInterval;
         return this.atk;
     }
