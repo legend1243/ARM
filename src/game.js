@@ -17,6 +17,7 @@ export default class game extends Phaser.Scene {
     create() {
         this.worldWidth = 6137 / 2;
         this.worldHeight = 1347 / 2;
+        
         this.worldContainer = this.add.container(0, 0);
         this.shoot_group = this.physics.add.group();
         this.enemy_group = this.physics.add.group();

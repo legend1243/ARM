@@ -4,6 +4,7 @@ export default class startmenu extends Phaser.Scene {
     constructor() {
         super('startmenu');
     }
+    
     create() {
         const { width, height } = this.scale;
         const cx = width / 2;
