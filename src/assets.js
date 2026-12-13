@@ -8,7 +8,7 @@ export function load_images(scene) {
     scene.load.image('ball', '../assets/image/ball.png');
 
     //level 1
-    scene.load.image('blood', '../assets/image/level 1/blood.png');
+    scene.load.image('blood', '../assets/image/level 1/blood1.png');
     scene.load.image('corpse', '../assets/image/level 1/corpse.png');
     scene.load.image('door', '../assets/image/level 1/door.png');
     scene.load.image('background temp', '../assets/image/level 1/level 1 bg.png');

@@ -61,6 +61,8 @@ export class levels {
             this.setEnemy(scene, e.x, e.y, e.type);
         });
 
+        
+
         const platforms = [
             //d{ x: 1000, y: scene.worldHeight, type: 'table 1' }
         ];
@@ -68,6 +70,21 @@ export class levels {
             this.setPlatform(scene, p.x,p.y,p.type);
         });
 
+        const dummies = [
+            { x: 300, y: scene.worldHeight - 100, texture: 'corpse' },
+        ];
+
+        dummies.forEach(e => {
+            this.setDummy(scene, e.x, e.y, e.texture);
+        });
+
+        const decorations = [
+            { x: 100, y: scene.worldHeight - 100, texture: 'table1' },
+        ];
+
+        decorations.forEach(e => {
+            this.setDecoration(scene, e.x, e.y, e.texture);
+        });
         //bgm
         playBGM(scene,'elevator_music',{
             loop:true,

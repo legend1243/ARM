@@ -3,9 +3,10 @@ import { levels } from "./level.js";
 import { load_images, load_audio,playBGM,playSfx } from "./assets.js";
 
 export default class game extends Phaser.Scene {
-    constructor(level) {
+    constructor(level,hp) {
         super('game');
         this.level = level;
+        this.player_hp = hp;
     }
     preload() {
         load_images(this);
@@ -25,6 +26,7 @@ export default class game extends Phaser.Scene {
         this.levels = new levels(this, 1);
 
         this.player = new player(this, 100, 100, 'player_left', 180, 280).setDepth(200);
+        this.player.hp = this.player_hp;
         this.player.creative_mode = false;
         this.bullet_group = this.physics.add.group();
 
