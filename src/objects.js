@@ -156,7 +156,7 @@ export class player extends object {
         this.hp -= damage;
         if (this.hp <= 0) {
             scene.shakeWorld(150, 0.15);
-            scene.scene.start('game', { level: 1, hp: 100 });
+            scene.scene.start('game', { level: scene.level, hp: 100 });
         }
     }
 }
@@ -274,8 +274,7 @@ export class puppet extends object {
         this.sizeY = sizeY;
         this.body.setImmovable(true);
         this.body.setAllowGravity(false);
-        this.handle = new handle(scene, this.body.center.x, this.body.center.y - 121 / 2, 'handle', 36, 151
-        );
+
         this.crank_label = scene.add.text(this.body.center.x, this.body.center.y + sizeY / 2, 'crank', {
             ...STYLE, fontSize: '30px', color: '#000000', align: 'center', lineSpacing: 15
         }).setOrigin(0.5).setDepth(21);
@@ -283,16 +282,14 @@ export class puppet extends object {
         this.setInteractive();
         this.on('pointerover', () => {
             this.setDisplaySize(this.sizeX * 1.2, this.sizeY * 1.2)
-            this.handle.setDisplaySize(this.handle.sizeX * 1.2, this.handle.sizeY * 1.2)
             this.crank_label.setVisible(false);
         });
         this.on('pointerout', () => {
-            this.setDisplaySize(this.sizeX, this.sizeY)
-            this.handle.setDisplaySize(this.handle.sizeX, this.handle.sizeY)
+            this.setDisplaySize(this.sizeX, this.sizeY);
             this.crank_label.setVisible(true);
         });
         this.on('pointerdown', () => {
-            this.handle.rotate(360);
+            
         });
     }
 
@@ -313,7 +310,7 @@ class handle extends object {
             targets: this,
             angle: degree,
             duration: 1000,
-            ease: 'Linear'
+            ease: 'ease-in'
         });
     }
 }
