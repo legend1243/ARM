@@ -596,10 +596,10 @@ export class levels {
         scene.background.setDisplaySize(scene.worldWidth, scene.worldHeight);
     
         const platforms = [
-            { x: 1800, y: scene.worldHeight - 120, texture: 'table9', sx: 330, sy: 195},
-            { x: 1400, y: scene.worldHeight - 120, texture: 'table9', sx: 330, sy: 195},
-            { x: 1000, y: scene.worldHeight - 120, texture: 'table9', sx: 330, sy: 195},
-            { x: 600, y: scene.worldHeight - 120, texture: 'table9', sx: 330, sy: 195},
+            { x: 1800, y: scene.worldHeight - 100, texture: 'table9', sx: 330, sy: 195},
+            { x: 1400, y: scene.worldHeight - 100, texture: 'table9', sx: 330, sy: 195},
+            { x: 1000, y: scene.worldHeight - 100, texture: 'table9', sx: 330, sy: 195},
+            { x: 600, y: scene.worldHeight - 100, texture: 'table9', sx: 330, sy: 195},
         ];
         platforms.forEach(p=>{
             this.setPlatform(scene, p.x,p.y,p.texture, p.sx, p.sy);
@@ -791,13 +791,13 @@ export class levels {
                 break;
             case 'zombie3':
                 e = new enemy(scene, x, y, 'zombie', 156, 280, 250).setDepth(100);
-                e.atk = 60;
+                e.atk = 50;
                 e.sentient_level = 2;
                 scene.enemy_array.push(e);
                 break;
             case 'boss':
                 e = new enemy(scene, x, y, 'boss', 306, 406, 750).setDepth(100);
-                e.atk = 75;
+                e.atk = 50;
                 e.sentient_level = 2;
                 scene.enemy_array.push(e);
                 break;
