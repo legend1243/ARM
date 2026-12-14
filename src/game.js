@@ -14,13 +14,6 @@ export default class game extends Phaser.Scene {
         this.founder = data.founder??false;
     }
     create() {
-        if(this.level == 12){
-            this.scene.start('win',{
-                player_hp: this.player_hp,
-                num: this.num,
-                founder: this.founder
-            });
-        }
         this.worldWidth = 6137 / 2;
         this.worldHeight = 1347 / 2;
 

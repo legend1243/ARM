@@ -1,12 +1,14 @@
-import { STYLE,makeButton,playBGM } from "./assets.js";
+import { STYLE, makeButton, playBGM } from "./assets.js";
 
-export default class gameover extends Phaser.Scene {
+export default class win extends Phaser.Scene {
     constructor() {
-        super('gameover');
+        super('win');
     }
     init(data) {
         //console.log(data.player_hp);
-        this.level = data.level ?? 1;
+        this.player_hp = data.player_hp ?? 1;
+        this.num = data.num ?? 0;
+        this.founder = data.founder ?? false;
     }
     create() {
         const { width, height } = this.scale;
@@ -14,15 +16,27 @@ export default class gameover extends Phaser.Scene {
         const bg = this.add.image(cx, height / 2, 'victory').setDepth(-1);
         bg.setScale(Math.max(width / bg.width, height / bg.height));
 
-        this.add.rectang
+        this.hp_text = this.add.text(cx + 100, 50, `HP remaining : ${this.player_hp}`, {
+            ...STYLE, fontSize: '20px', color: '#ffffff', align: 'center', lineSpacing: 15
+        }).setOrigin(0).setDepth(21);
 
-        this.subText2 = this.add.text(cx+300, height * 0.12, `Level : ${this.level}`, {
-            ...STYLE, fontSize: '30px', color: '#ffffff', align: 'center', lineSpacing: 15
-        }).setOrigin(0.5).setDepth(21);
-        makeButton(this, cx, height * 0.86, 'QUIT', () => {
+        this.num_text = this.add.text(cx + 100, 80, `Scientist rescued : ${this.num}/21`, {
+            ...STYLE, fontSize: '20px', color: '#ffffff', align: 'center', lineSpacing: 15
+        }).setOrigin(0).setDepth(21);
+        this.founder = true;
+        if (this.founder == true) {
+            this.founder_text = this.add.text(cx + 100, 110, 'You saved the founder,\nand left 20 scientists to die', {
+                ...STYLE, fontSize: '20px', color: '#ffffff', align: 'left', lineSpacing: 15
+            }).setOrigin(0).setDepth(21);
+        }else{
+             this.founder_text = this.add.text(cx + 100, 110, 'You saved 20 scientists,\nand left the founder to die', {
+                ...STYLE, fontSize: '20px', color: '#ffffff', align: 'left', lineSpacing: 15
+            }).setOrigin(0).setDepth(21);
+        }
+        makeButton(this, cx, height * 0.86, 'BACK', () => {
             //this.sound.stopAll();
             this.scene.start('startmenu');
-        }, { fontSize: '40px', color: '#ffffff' }).setDepth(21);
+        }, { fontSize: '70px', color: '#ffffff' }).setDepth(21);
 
         this.tweens.add({
             targets: this.titleText,

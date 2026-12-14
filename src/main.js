@@ -4,6 +4,7 @@ import lift from "./lift.js"
 import pause from "./pause.js";
 import boot from "./boot.js";
 import gameover from "./gameover.js";
+import win from "./win.js";
 
 const config = {
     type: Phaser.WEBGL,
@@ -28,6 +29,7 @@ const config = {
     },
     scene: [
         boot,
+        win,
         startmenu,
         game,
         gameover,

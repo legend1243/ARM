@@ -7,14 +7,14 @@ export default class pause extends Phaser.Scene {
     create() {
         const { width, height } = this.scale;
         const cx = width / 2;
-        this.cameras.main.setBackgroundColor('#60717d');
+        //this.cameras.main.setBackgroundColor('#60717d');
 
-        this.titleText = this.add.text(cx, height * 0.3, 'Apocalypse \nRescue Mission', {
+        // this.titleText = this.add.text(cx, height * 0.3, 'Apocalypse \nRescue Mission', {
+        //     ...STYLE, fontSize: '70px', color: '#000000', align: 'center', lineSpacing: 15
+        // }).setOrigin(0.5).setDepth(21);
+
+        this.subText = this.add.text(cx, height * 0.3, 'PAUSED', {
             ...STYLE, fontSize: '70px', color: '#000000', align: 'center', lineSpacing: 15
-        }).setOrigin(0.5).setDepth(21);
-
-        this.subText = this.add.text(cx, height * 0.5, 'PAUSED', {
-            ...STYLE, fontSize: '50px', color: '#000000', align: 'center', lineSpacing: 15
         }).setOrigin(0.5).setDepth(21);
 
         makeButton(this, cx, height * 0.75, 'RESUME GAME', () => {

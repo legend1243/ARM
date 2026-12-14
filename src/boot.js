@@ -6,7 +6,7 @@ export default class boot extends Phaser.Scene {
     preload() {
         const { width, height } = this.scale;
         const cx = width / 2;
-        this.cameras.main.setBackgroundColor('#60717d');
+        this.cameras.main.setBackgroundColor('#34393c');
 
         // this.titleText = this.add.text(cx, height * 0.3, 'Apocalypse \nRescue Mission', {
         //     ...STYLE, fontSize: '70px', color: '#000000', align: 'center', lineSpacing: 15
@@ -20,6 +20,6 @@ export default class boot extends Phaser.Scene {
     }
     create(){
         
-        this.scene.start('startmenu');
+        this.scene.start('win');
     }
 }

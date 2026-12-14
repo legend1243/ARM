@@ -630,7 +630,15 @@ export class portal extends object {
         if (this.hp <= 0) {
             scene.shakeWorld(150, 0.15);
             //console.log(scene.player.hp);
-            scene.scene.start('lift', { level: scene.level, player_hp: scene.player.hp });
+            if(scene.level<11){
+                scene.scene.start('lift', { level: scene.level, player_hp: scene.player.hp });
+            }else{
+                scene.scene.start('win',{
+                player_hp: scene.player_hp,
+                num: scene.num,
+                founder: scene.founder
+            });
+            }
         }
         this.updateBar()
     }
