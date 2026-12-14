@@ -1,4 +1,4 @@
-import { STYLE,makeButton } from "./assets.js";
+import { STYLE,makeButton,playBGM } from "./assets.js";
 
 export default class startmenu extends Phaser.Scene {
     constructor() {
@@ -6,6 +6,10 @@ export default class startmenu extends Phaser.Scene {
     }
     
     create() {
+        playBGM(this, 'elevator_music', {
+                    loop: true,
+                    volume: 0.4
+                });
         const { width, height } = this.scale;
         const cx = width / 2;
         this.cameras.main.setBackgroundColor('#60717d');

@@ -11,10 +11,6 @@ export default class game extends Phaser.Scene {
         this.level = data.level ?? 1;
         this.player_hp = data.player_hp ?? 100;
     }
-    preload() {
-        load_images(this);
-        load_audio(this);
-    }
     create() {
         this.worldWidth = 6137 / 2;
         this.worldHeight = 1347 / 2;
@@ -89,6 +85,11 @@ export default class game extends Phaser.Scene {
             d: Phaser.Input.Keyboard.KeyCodes.D,
             space: Phaser.Input.Keyboard.KeyCodes.SPACE
         });
+
+        this.input.keyboard.on('keydown-ESC', () => {
+            this.sound.currentBGM.setVolume(0.1);
+            this.scene.launch('pause');
+        });
     }
     cameraSettings() {
         const mainCam = this.cameras.main;
@@ -140,8 +141,8 @@ export default class game extends Phaser.Scene {
         this.physics.add.overlap(
             this.player,
             this.portal,
-            ()=>{
-                this.portal.handleOUT(this,this.delta)
+            () => {
+                this.portal.handleOUT(this, this.delta)
             },
         );
         this.physics.add.overlap(

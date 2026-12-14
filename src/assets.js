@@ -140,13 +140,26 @@ export function playSfx(scene, key, config = {}) {
 }
 
 export function playBGM(scene, key, config = {}) {
-     if (scene.currentBGM) {
-        scene.currentBGM.stop();
-        scene.currentBGM.destroy();
+    const sm = scene.sound;
+    
+    if (sm.currentBGM?.key === key && sm.currentBGM.isPlaying) return;
+
+    if (sm.currentBGM) {
+        sm.currentBGM.stop();
+        sm.currentBGM.destroy();
     }
 
-    scene.currentBGM = scene.sound.add(key, config);
-    scene.currentBGM.play();
+    sm.currentBGM = sm.add(key, { loop: true, ...config });
+    sm.currentBGM.play();
+}
+
+export function stopBGM(scene) {
+    const sm = scene.sound;
+    if (sm.currentBGM) {
+        sm.currentBGM.stop();
+        sm.currentBGM.destroy();
+        sm.currentBGM = null;
+    }
 }
 
 export function makeButton(scene, x, y, label, onClick, { fontSize = '20px', color = '#2c2c2c' } = {}) {

@@ -1,6 +1,10 @@
 import startmenu from "./startmenu.js"
 import game from "./game.js"
 import lift from "./lift.js"
+import pause from "./pause.js";
+import boot from "./boot.js";
+import gameover from "./gameover.js";
+
 const config = {
     type: Phaser.WEBGL,
     width: 1400,
@@ -23,10 +27,13 @@ const config = {
         }
     },
     scene: [
-        // startmenu,
-        lift,
+        gameover,
+        boot,
+        startmenu,
         game,
-        // gameover,
+        lift,
+        pause,
+        
         // leaderboard
     ]
 };

@@ -155,7 +155,7 @@ export class player extends object {
         this.hp -= damage;
         if (this.hp <= 0) {
             scene.shakeWorld(150, 0.15);
-            scene.scene.start('startmenu');
+            scene.scene.start('gameover',{level:scene.level});
         }
     }
 }
@@ -630,7 +630,7 @@ export class portal extends object {
         if (this.hp <= 0) {
             scene.shakeWorld(150, 0.15);
             //console.log(scene.player.hp);
-            scene.scene.start('game', { level: scene.level += 1, player_hp: scene.player.hp });
+            scene.scene.start('lift', { level: scene.level, player_hp: scene.player.hp });
         }
         this.updateBar()
     }

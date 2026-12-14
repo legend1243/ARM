@@ -9,11 +9,12 @@ export default class lift extends Phaser.Scene {
         this.player_hp = data.player_hp ?? 100;
         this.total_hp = data.player_hp ?? 100;
     }
-    preload() {
-        load_images(this);
-        load_audio(this);
-    }
     create() {
+        playBGM(this, 'elevator_music', {
+            loop: true,
+            volume: 0.4
+        });
+
         const scene = this;
         scene.fillB = this.add.rectangle(0, 0, 6137 / 2, 1347 / 2, 0x808080).setOrigin(0, 0).setDepth(-1000);
         scene.fillC = this.add.rectangle(20, 20, 6137 / 8, 1347 / 4, 0xffffff).setOrigin(0, 0).setDepth(-1000);
@@ -110,11 +111,11 @@ export default class lift extends Phaser.Scene {
                 if (e.selected) {
                     e.setVisible(true);
                     e.label.setVisible(true);
-                    
+
                 }
             });
             this.lever.selected = false;
-            this.player_hp=this.total_hp;
+            this.player_hp = this.total_hp;
         }
     }
     addScientist(x, y, texture, sx, sy, value, name, audio) {
