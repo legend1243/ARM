@@ -8,6 +8,7 @@ export default class lift extends Phaser.Scene {
         this.level = data.level ?? 1;
         this.player_hp = data.player_hp ?? 100;
         this.total_hp = data.player_hp ?? 100;
+        this.num = data.num ?? 0;
     }
     create() {
         playBGM(this, 'elevator_music', {
@@ -44,7 +45,7 @@ export default class lift extends Phaser.Scene {
         colorMatrix.colorMatrix.brightness(0.4);
 
         this.scientists = []
-
+        this.founder = false;
         switch (this.level) {
             case 1:
                 this.addScientist(950, 520, 'oldscientist', 150, 275, 30, 'Edward Chin', 'male2');
@@ -52,6 +53,7 @@ export default class lift extends Phaser.Scene {
                 break;
             case 2:
                 this.addScientist(950, 520, 'femalescientist', 150, 275, 30, 'Maya Chen', 'female1');
+                this.addScientist(1150, 520, 'malescientist', 150, 275, 30, 'Cave Johnson', 'male1');
                 break;
             case 3:
                 this.addScientist(950, 520, 'malescientist', 150, 275, 30, 'Elias Ward', 'male3');
@@ -83,17 +85,17 @@ export default class lift extends Phaser.Scene {
                 this.addScientist(1150, 520, 'femalescientist', 150, 275, 30, 'Grace Tan', 'female2');
                 break;
             case 10:
-                this.addScientist(950, 520, 'malescientist', 150, 275, 30, '20 scientists', 'male1');
-                this.addScientist(1150, 520, 'founder', 150, 275, 30, 'Victor Reeds', 'male2');
+                this.addScientist(950, 520, 'malescientist', 150, 275, 70, '20 scientists', 'male1');
+                this.addScientist(1150, 520, 'founder', 150, 275, 70, 'Victor Reeds, founder', 'male2');
                 break;
             default:
                 break;
         }
         playBGM(scene, 'elevator_music', { loop: true, volume: 0.2 });
         this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-        this.currentBGM?.stop();
-        this.currentBGM?.destroy();
-});
+            this.currentBGM?.stop();
+            this.currentBGM?.destroy();
+        });
     }
     update() {
         this.hp_label.setText(`HP:${this.player_hp}`);
@@ -104,19 +106,35 @@ export default class lift extends Phaser.Scene {
         //     }
         // });
         if (this.crank.selected) {
-            this.scene.start('game', { level: this.level + 1, player_hp: this.player_hp });
+            this.scene.start('game', {
+                level: this.level + 1,
+                player_hp: this.player_hp,
+                num: this.num,
+                founder: this.founder
+            });
         }
+
+        this.scientists.forEach(e => {
+            this.setSelected(e, false);
+            if(e.name == 'Victor Reeds, founder' && e.selected == true){
+                this.founder = true;
+            }
+        });
         if (this.lever.selected) {
             this.scientists.forEach(e => {
                 if (e.selected) {
                     e.setVisible(true);
                     e.label.setVisible(true);
-
                 }
             });
             this.lever.selected = false;
             this.player_hp = this.total_hp;
         }
+    }
+    setSelected(s, value) {
+        if (s.selected === value) return;
+        s.selected = value;
+        this.num += value ? 0 : 1;
     }
     addScientist(x, y, texture, sx, sy, value, name, audio) {
         const scientist = new puppet(this, x, y, texture, sx, sy, value, name, audio);

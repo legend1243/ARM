@@ -263,7 +263,7 @@ export class crank extends object {
             playSfx(scene, 'crank', { volume: 0.7 });
             this.handle.rotate(360,()=>{
                 this.selected = true;
-                console.log("hi");
+                //console.log("hi");
             });
         });
     }
@@ -357,7 +357,7 @@ export class lever extends object {
         this.setDepth(100);
         this.push = true;
         this.on('pointerdown', () => {
-            console.log(this.push)
+            //console.log(this.push)
             if(this.push && this.selected == false && scene.total_hp !=scene.player_hp){
                 this.push = false
                 this.handle.push();

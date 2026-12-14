@@ -10,8 +10,17 @@ export default class game extends Phaser.Scene {
         //console.log(data.player_hp);
         this.level = data.level ?? 1;
         this.player_hp = data.player_hp ?? 100;
+        this.num = data.num??0;
+        this.founder = data.founder??false;
     }
     create() {
+        if(this.level == 12){
+            this.scene.start('win',{
+                player_hp: this.player_hp,
+                num: this.num,
+                founder: this.founder
+            });
+        }
         this.worldWidth = 6137 / 2;
         this.worldHeight = 1347 / 2;
 

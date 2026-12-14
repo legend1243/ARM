@@ -7,6 +7,8 @@ export function load_images(scene) {
     scene.load.image('zombie', './assets/image/enemy.png');
     scene.load.image('boss', './assets/image/boss.png');
     scene.load.image('ball', './assets/image/ball.png');
+    
+
 
     scene.load.image('crank','./assets/image/lift/crank.png');
     scene.load.image('handle','./assets/image/lift/handle.png');
