@@ -837,15 +837,16 @@ export class levels {
         });
 
         const enemies = [
-            { x: 1400, y: scene.worldHeight - 370, type: 'boss' },
-            //{ x: 960, y: scene.worldHeight - 370, type: 'zombie2' },
+            { x: 1100, y: scene.worldHeight - 390, type: 'boss' },
+            { x: 860, y: scene.worldHeight - 370, type: 'zombie1' },
             //{ x: 2060, y: scene.worldHeight - 370, type: 'zombie3' },
         ];
 
         const enemy_triggered = [
             //{ x: 1400, y: scene.worldHeight - 370, type: 'boss' },
             //{ x: 960, y: scene.worldHeight - 370, type: 'zombie2' },
-            { x: 2060, y: scene.worldHeight - 370, type: 'zombie3' },
+            { x: 2060, y: scene.worldHeight - 370, type: 'zombie2' },
+            { x: 1660, y: scene.worldHeight - 370, type: 'zombie2' },
         ];
 
         scene.addTrigger(1000,()=>{
@@ -958,7 +959,7 @@ export class levels {
                 scene.enemy_array.push(e);
                 break;
             case 'boss':
-                e = new enemy(scene, x, y, 'boss', 306, 406, 650).setDepth(100);
+                e = new enemy(scene, x, y, 'boss', 306, 406, 600).setDepth(100);
                 e.atk = 30;
                 e.sentient_level = 2;
                 scene.enemy_array.push(e);
