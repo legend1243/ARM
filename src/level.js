@@ -722,6 +722,55 @@ export class levels {
         });
     }
 
+    level11(scene) {
+        scene.worldWidth = 6137 / 2;
+        scene.worldHeight = 1347 / 2;
+
+        scene.background = scene.add.image(0, 0, 'level 11 bg').setOrigin(0, 0).setDepth(-100);
+        scene.worldContainer.add(scene.background);
+        scene.background.setDisplaySize(scene.worldWidth, scene.worldHeight);
+    
+        const platforms = [
+            { x: 2050, y: scene.worldHeight - 265, texture: 'helicopter', sx: 875, sy: 335},
+        ];
+        platforms.forEach(p=>{
+            this.setPlatform(scene, p.x,p.y,p.texture, p.sx, p.sy);
+        });
+
+        const decorations = [
+            //{ x: 900, y: scene.worldHeight - 420, texture: 'chart', sx: 500, sy: 300},
+        ];
+
+        decorations.forEach(e => {
+            this.setDecoration(scene, e.x, e.y, e.texture, e.sx, e.sy);
+        });
+
+        const dummies = [
+            { x: 350, y: scene.worldHeight - 90, texture: 'corpse', sx: 300, sy: 135 },
+        ];
+
+        dummies.forEach(e => {
+            this.setDummy(scene, e.x, e.y, e.texture, e.sx, e.sy);
+        });
+
+        const enemies = [
+            { x: 1200, y: scene.worldHeight - 100, type: 'zombie1' },
+            { x: 950, y: scene.worldHeight - 100, type: 'zombie2' },
+        ];
+
+
+
+        enemies.forEach(e => {
+            this.setEnemy(scene, e.x, e.y, e.type);
+        });
+
+        //bgm
+        playBGM(scene,'game_main',{
+            loop:true,
+            volume: 0.4
+        });
+    }
+
 
     setEnemy(scene, x, y, type) {
         scene.enemy_array = scene.enemy_array || [];

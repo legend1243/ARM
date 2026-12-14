@@ -25,7 +25,7 @@ export default class game extends Phaser.Scene {
         this.enemy_array = [];
 
 
-        this.level = 6;
+        this.level = 11;
         this.levels = new levels(this, this.level);
 
         this.player = new player(this, 100, 100, 'player_left', 180, 280).setDepth(200);
@@ -50,7 +50,7 @@ export default class game extends Phaser.Scene {
         //this.hp = this.add.rectangle(1300, 244, 44, 144, 0xff2626).setDepth(1000).setScrollFactor(0);
 
         this.hp_label = this.add.text(12, 150, 'HP:0', {
-            ...STYLE, fontSize: '40px', color: '#000000', align: 'center', lineSpacing: 15
+            ...STYLE, fontSize: '40px', color: '#ffffff', align: 'center', lineSpacing: 15
         }).setDepth(1000).setScrollFactor(0);
 
         this.fpsText = this.add.text(30, 12, 'FPS: 0', {
