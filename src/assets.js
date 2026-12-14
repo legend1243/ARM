@@ -13,6 +13,7 @@ export function load_images(scene) {
     scene.load.image('lift','./assets/image/lift/lift.png');
     scene.load.image('base','./assets/image/crank choice/base.png');
     scene.load.image('lever', './assets/image/crank choice/lever.png');
+    scene.load.image('lift door', './assets/image/lift/lift door.png');
     //level 1
     scene.load.image('blood', './assets/image/level 1/blood1.png');
     scene.load.image('corpse', './assets/image/level 1/corpse.png');
