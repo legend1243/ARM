@@ -28,13 +28,13 @@ const config = {
         }
     },
     scene: [
-        //boot,
+        boot,
         win,
-        //startmenu,
-        //game,
-        //gameover,
-        //lift,
-        //pause,
+        startmenu,
+        game,
+        gameover,
+        lift,
+        pause,
         
         // leaderboard
     ]
