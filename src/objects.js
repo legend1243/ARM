@@ -64,8 +64,11 @@ export class player extends object {
         }
         if (this.invincible > 0) {
             this.invincible = Math.max(0, this.invincible - delta);
-            //scene.shakeWorld(30, 0.01);
+            scene.shakeWorld(30, 0.01);
             this.setAlpha(Math.floor(this.invincible / 80) % 2 ? 0.4 : 1);
+            //this.setTint(0xff5555);
+        } else {
+            this.clearTint();
         }
         if (keys.d.isDown) {
             this.velX++;
@@ -323,6 +326,7 @@ export class enemy extends object {
         this.body.setAllowGravity(true);
         this.body.setGravityY(600);
         this.setCollideWorldBounds(true);
+
         this.flash = 0;
         this.sentient_level = 0;
         this.dashTime = 0;
@@ -333,15 +337,24 @@ export class enemy extends object {
         this.speed = 100;
         this.attackInterval = 1000;
         this.attackCounter = 1000;
+
+        this.bar_w = this.total_hp;
+        this.hp_box = scene.add.rectangle(0, 0, this.bar_w + 6, 30, 0x000000).setDepth(300);
+        this.hp_label = scene.add.rectangle(0, 0, this.bar_w, 24, 0x7d0101)
+            .setOrigin(0, 0.5).setDepth(301);
+        this.updateBar();
     }
     onHit(scene, damage) {
         this.hp -= damage;
         const hp = this.total_hp;
         this.flash = 300;
-
+        
         if (this.hp <= 0) {
             scene.shakeWorld(150, 0.15);
             scene.enemy_group.remove(this);
+            this.hp_box.destroy();
+            this.hp_label.destroy();
+
             this.destroy();
             return hp / 10;
         }
@@ -357,10 +370,20 @@ export class enemy extends object {
         this.attackCounter += this.attackInterval;
         return this.atk;
     }
+    updateBar() {
+        const x = this.body.center.x;
+        const y = this.body.y - 30;
+        this.hp_box.setPosition(x, y);
+        this.hp_label.setPosition(x - this.bar_w / 2, y);
+        this.hp_label.width = Math.max(0, this.hp);
+    }
     sentientMove(player, delta) {
+        this.updateBar();
         if (this.flash > 0) {
+            //this.setVelocityX(player.body.x * 200);
             this.flash = Math.max(0, this.flash - delta);
             this.setAlpha(Math.floor(this.flash / 60) % 2 ? 0.4 : 1);
+
         }
         //console.log(this.sentient_level);
         switch (this.sentient_level) {

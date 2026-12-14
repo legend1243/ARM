@@ -25,13 +25,13 @@ export default class game extends Phaser.Scene {
         this.enemy_array = [];
 
 
-        this.level = 5;
+        this.level = 6;
         this.levels = new levels(this, this.level);
 
         this.player = new player(this, 100, 100, 'player_left', 180, 280).setDepth(200);
         this.player.hp = this.player_hp;
         console.log(this.player_hp);
-        this.player.creative_mode = true;
+        this.player.creative_mode = false;
         this.bullet_group = this.physics.add.group();
 
         this.player.bullet_group = this.bullet_group;
