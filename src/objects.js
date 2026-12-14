@@ -18,7 +18,7 @@ class object extends Phaser.Physics.Arcade.Image {
 
 
 export class player extends object {
-    constructor(scene, x, y, texture, sizeX, sizeY,hp) {
+    constructor(scene, x, y, texture, sizeX, sizeY, hp) {
 
         super(scene, x, y, texture, sizeX, sizeY, 1);
         this.hp = hp;
@@ -244,15 +244,15 @@ export class crank extends object {
         this.body.setAllowGravity(false);
         this.handle = new handle(scene, this.body.center.x, this.body.center.y - 121 / 2, 'handle', 36, 151
         );
-        this.crank_label = scene.add.text(this.body.center.x, this.body.center.y + sizeY / 2, 'crank', {
+        this.crank_label = scene.add.text(this.body.center.x, this.body.center.y + sizeY / 2 + 30, 'crank', {
             ...STYLE, fontSize: '30px', color: '#000000', align: 'center', lineSpacing: 15
         }).setOrigin(0.5).setDepth(21);
-
+        this.selected = false;
         this.setInteractive();
         this.on('pointerover', () => {
-            this.setDisplaySize(this.sizeX * 1.2, this.sizeY * 1.2)
-            this.handle.setDisplaySize(this.handle.sizeX * 1.2, this.handle.sizeY * 1.2)
-            this.crank_label.setVisible(false);
+            this.setDisplaySize(this.sizeX * 1.1, this.sizeY * 1.1)
+            this.handle.setDisplaySize(this.handle.sizeX * 1.1, this.handle.sizeY * 1.1)
+            //this.crank_label.setVisible(false);
         });
         this.on('pointerout', () => {
             this.setDisplaySize(this.sizeX, this.sizeY)
@@ -260,7 +260,11 @@ export class crank extends object {
             this.crank_label.setVisible(true);
         });
         this.on('pointerdown', () => {
-            this.handle.rotate(360);
+            
+            this.handle.rotate(360,()=>{
+                this.selected = true;
+                console.log("hi");
+            });
         });
     }
 
@@ -273,25 +277,33 @@ export class puppet extends object {
         this.sizeY = sizeY;
         this.body.setImmovable(true);
         this.body.setAllowGravity(false);
+        this.selected = false;
         this.value = value;
         this.name = name;
         this.audio = audio;
-        this.label = scene.add.text(this.body.center.x, this.body.center.y + sizeY / 2, 'crank', {
-            ...STYLE, fontSize: '30px', color: '#000000', align: 'center', lineSpacing: 15
+        this.label = scene.add.text(this.body.center.x, this.body.center.y - sizeY/2-40, `${this.name}\nHP: ${this.value}`, {
+            ...STYLE, fontSize: '20px', color: '#ffffff96', align: 'center', lineSpacing: 15
         }).setOrigin(0.5).setDepth(21);
 
         this.setInteractive();
+        this.over = false;
         this.on('pointerover', () => {
-            this.setDisplaySize(this.sizeX * 1.2, this.sizeY * 1.2)
             
-            this.crank_label.setVisible(false);
+            this.setDisplaySize(this.sizeX * 1.2, this.sizeY * 1.2)
+            if(this.over == false)playSfx(scene,this.audio);
+            //this.label.setVisible(false);
+            this.over = true;
         });
         this.on('pointerout', () => {
+            this.over = false;
             this.setDisplaySize(this.sizeX, this.sizeY);
-            this.crank_label.setVisible(true);
+            //this.label.setVisible(true);
         });
         this.on('pointerdown', () => {
-            
+            this.selected = true;
+            scene.player_hp-=this.value;
+            this.setVisible(false);
+            this.label.setVisible(false);
         });
     }
 
@@ -307,10 +319,84 @@ class handle extends object {
         this.body.setAllowGravity(false);
         this.setOrigin(0.5, 0);
     }
-    rotate(degree) {
+    rotate(degree,onDone) {
         this.scene.tweens.add({
             targets: this,
             angle: degree,
+            duration: 3000,
+            ease: 'ease-in',
+            onComplete: () => onDone?.()
+        });
+    }
+}
+
+export class lever extends object {
+    constructor(scene, x, y, texture, sizeX, sizeY, text) {
+        super(scene, x, y, texture, sizeX, sizeY, 1);
+        this.sizeX = sizeX;
+        this.sizeY = sizeY;
+        this.body.setImmovable(true);
+        this.body.setAllowGravity(false);
+        this.handle = new lever_handle(scene, this.body.center.x, this.body.center.y, 'lever', 36, 165
+        );
+        this.crank_label = scene.add.text(this.body.center.x, this.body.center.y + sizeY / 2 + 30, text, {
+            ...STYLE, fontSize: '30px', color: '#000000', align: 'center', lineSpacing: 15
+        }).setOrigin(0.5).setDepth(21);
+        this.selected = false;
+        this.setInteractive();
+        this.on('pointerover', () => {
+            this.setDisplaySize(this.sizeX * 1.1, this.sizeY * 1.1)
+            this.handle.setDisplaySize(this.handle.sizeX * 1.1, this.handle.sizeY * 1.1)
+            this.crank_label.setVisible(true);
+        });
+        this.on('pointerout', () => {
+            this.setDisplaySize(this.sizeX, this.sizeY)
+            this.handle.setDisplaySize(this.handle.sizeX, this.handle.sizeY)
+            this.crank_label.setVisible(true);
+        });
+        this.setDepth(100);
+        this.push = true;
+        this.on('pointerdown', () => {
+            console.log(this.push)
+            if(this.push && this.selected == false && scene.total_hp !=scene.player_hp){
+                this.push = false
+                this.handle.push();
+                this.selected = true;
+            }
+            else{
+                this.push = true
+                this.handle.reset();
+                this.selected = false;
+            }
+            
+        });
+    }
+
+}
+
+class lever_handle extends object {
+    constructor(scene, x, y, texture, sizeX, sizeY) {
+        super(scene, x, y, texture, sizeX, sizeY, 1);
+        this.sizeX = sizeX;
+        this.sizeY = sizeY;
+        this.body.setImmovable(true);
+        this.body.setAllowGravity(false);
+        this.setOrigin(0.5, 1);
+        this.setAngle(-90);
+    }
+    push() {
+        this.scene.tweens.add({
+            targets: this,
+            angle: 90,
+            duration: 1000,
+            ease: 'ease-in'
+        });
+    }
+
+    reset() {
+        this.scene.tweens.add({
+            targets: this,
+            angle: -90,
             duration: 1000,
             ease: 'ease-in'
         });
@@ -531,20 +617,20 @@ export class portal extends object {
         this.e_interval = 500;
         this.updateBar();
     }
-    handleOUT(scene,delta) {
+    handleOUT(scene, delta) {
         //console.log(this.e_countdown);
         if (this.e.isDown && this.e_countdown <= 0) {
-            
-            this.e_countdown = this.e_interval;
-            this.hp-=20;
 
-        } else if(this.e.isUp && this.e_countdown>0 && this.e_countdown<=this.e_interval) {
-            this.e_countdown-=delta;
+            this.e_countdown = this.e_interval;
+            this.hp -= 20;
+
+        } else if (this.e.isUp && this.e_countdown > 0 && this.e_countdown <= this.e_interval) {
+            this.e_countdown -= delta;
         }
-        if(this.hp <=0){
+        if (this.hp <= 0) {
             scene.shakeWorld(150, 0.15);
             //console.log(scene.player.hp);
-            scene.scene.start('game', { level: scene.level+=1, player_hp: scene.player.hp });
+            scene.scene.start('game', { level: scene.level += 1, player_hp: scene.player.hp });
         }
         this.updateBar()
     }

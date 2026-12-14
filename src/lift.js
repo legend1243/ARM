@@ -1,5 +1,5 @@
 import { STYLE, load_audio, load_images } from "./assets.js";
-import { dummy, crank } from "./objects.js";
+import { dummy, crank, lever, puppet } from "./objects.js";
 export default class lift extends Phaser.Scene {
     constructor(level, hp) {
         super('lift');
@@ -7,6 +7,7 @@ export default class lift extends Phaser.Scene {
     init(data) {
         this.level = data.level ?? 1;
         this.player_hp = data.player_hp ?? 100;
+        this.total_hp = data.player_hp ?? 100;
     }
     preload() {
         load_images(this);
@@ -14,14 +15,19 @@ export default class lift extends Phaser.Scene {
     }
     create() {
         const scene = this;
+        scene.fillB = this.add.rectangle(0, 0, 6137 / 2, 1347 / 2, 0x808080).setOrigin(0, 0).setDepth(-1000);
+        scene.fillC = this.add.rectangle(20, 20, 6137 / 8, 1347 / 4, 0xffffff).setOrigin(0, 0).setDepth(-1000);
         scene.background = scene.add.image(0, 0, 'lift').setOrigin(0, 0).setDepth(-100);
-
         const { width, height } = this.scale;
         const cx = width / 2 - 250;
         this.worldContainer = this.add.container(0, 0);
+        this.worldContainer.add(scene.fillB);
+        this.worldContainer.add(scene.fillC);
+        this.worldContainer.add(scene.background);
+        this.light = this.setLights(cx, -400, 1000, 2000, 0xf5ce42);
         this.shoot_group = this.physics.add.group();
-        this.crank = new crank(this, cx-290, 450, 'crank', 256, 256);
-
+        this.crank = new crank(this, cx - 290, 450, 'crank', 256, 256, 'Crank to\nnext level');
+        this.lever = new lever(this, cx, 450, 'base', 192, 128, 'Reset');
         this.hp_label = this.add.text(12, 150, 'HP:0', {
             ...STYLE, fontSize: '40px', color: '#000000', align: 'center', lineSpacing: 15
         }).setDepth(21);
@@ -30,21 +36,86 @@ export default class lift extends Phaser.Scene {
             ...STYLE, fontSize: '50px', color: '#000000', align: 'center', lineSpacing: 15
         }).setOrigin(0.5).setDepth(21);
 
+        this.worldContainer.enableFilters();
+        const colorMatrix =
+            this.worldContainer.filters.internal.addColorMatrix();
+
+        colorMatrix.colorMatrix.brightness(0.4);
+
+        this.scientists = []
+
         switch (this.level) {
             case 1:
-
+                this.addScientist(1000, 550, 'oldscientist', 150, 275, 30, 'Edward Chint', 'zombie');
                 break;
 
             default:
                 break;
         }
     }
-    update(){
+    update() {
         this.hp_label.setText(`HP:${this.player_hp}`);
         this.level_indicate.setText(`Level\n${this.level}`);
-    }
-    addScientist(){
-        
-    }
+        // this.scientists.forEach(e=>{
+        //     if(e.selected){
 
+        //     }
+        // });
+        if (this.crank.selected) {
+            this.scene.start('game', { level: this.level + 1, player_hp: this.player_hp });
+        }
+        if (this.lever.selected) {
+            this.scientists.forEach(e => {
+                if (e.selected) {
+                    e.setVisible(true);
+                    e.label.setVisible(true);
+                    
+                }
+            });
+            this.lever.selected = false;
+            this.player_hp=this.total_hp;
+        }
+    }
+    addScientist(x, y, texture, sx, sy, value, name, audio) {
+        const scientist = new puppet(this, x, y, texture, sx, sy, value, name, audio);
+        this.scientists.push(scientist);
+    }
+    setLights(x, y, sx, sy, hue = 0xc4cfff) {
+        this.beam_array = this.beam_array || [];
+        const beam = this.add.triangle(x, y, 0, 0, -sx / 2, sy, sx / 2, sy, hue)
+            .setOrigin(0, 0)
+            .setBlendMode(Phaser.BlendModes.ADD)
+            .setAlpha(0.15)
+            .setDepth(1000);
+        const flicker = () => {
+            // Random chance to start another burst
+            this.time.delayedCall(Phaser.Math.Between(300, 1000), () => {
+
+                // Random number of flashes in this burst
+                const flashes = Phaser.Math.Between(2, 10);
+
+                let count = 0;
+
+                const flash = () => {
+                    if (count++ >= flashes) {
+                        flicker();
+                        return;
+                    }
+
+                    this.tweens.add({
+                        targets: beam,
+                        alpha: Phaser.Math.FloatBetween(0.02, 0.4),
+                        duration: Phaser.Math.Between(20, 70),
+                        yoyo: true,
+                        onComplete: flash
+                    });
+                };
+
+                flash();
+            });
+        };
+
+        flicker();
+        this.beam_array.push(beam);
+    }
 }
