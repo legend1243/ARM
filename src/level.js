@@ -143,7 +143,7 @@ export class levels {
 
         const enemies = [
             { x: 1600, y: scene.worldHeight - 100, type: 'zombie2' },
-            { x: 1800, y: scene.worldHeight - 100, type: 'zombie1' },
+            { x: 1800, y: scene.worldHeight - 100, type: 'zombie2' },
             { x: 1300, y: scene.worldHeight - 100, type: 'zombie1' },
             { x: 1900, y: scene.worldHeight - 100, type: 'zombie2' },
             { x: 2400, y: scene.worldHeight - 100, type: 'zombie2' },
@@ -637,7 +637,21 @@ export class levels {
             { x: 2200, y: scene.worldHeight - 100, type: 'zombie3' },
         ];
 
+        const enemy_triggered = [
+            { x: 1800, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 1300, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 1200, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 2400, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 2100, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 800, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 2200, y: scene.worldHeight - 100, type: 'zombie3' },
+        ];
 
+        scene.addTrigger(1000,()=>{
+            enemy_triggered.forEach(e => {
+                this.setEnemy(scene,e.x,e.y,e.type);
+            });
+        });
 
         enemies.forEach(e => {
             this.setEnemy(scene, e.x, e.y, e.type);
@@ -805,6 +819,7 @@ export class levels {
                 break;
         }
     }
+
     setPlatform(scene, x, y, texture, sx, sy) {
         scene.platform_array = scene.platform_array || [];
         const e = new platform(scene, x, y, texture, sx, sy).setDepth(-1);

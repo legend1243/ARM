@@ -23,9 +23,9 @@ export default class game extends Phaser.Scene {
         this.enemy_group = this.physics.add.group();
         this.platform_group = this.physics.add.group();
         this.enemy_array = [];
+        this.triggers = [];
 
-
-        this.level = 1;
+        this.level = 9
         this.levels = new levels(this, this.level);
 
         this.player = new player(this, 100, 100, 'player_left', 180, 280).setDepth(200);
@@ -62,6 +62,9 @@ export default class game extends Phaser.Scene {
 
     }
     worldSettings() {
+
+
+
         this.physics.add.collider(this.player, this.platform_group);
         this.physics.add.collider(this.enemy_group, this.platform_group);
 
@@ -90,6 +93,10 @@ export default class game extends Phaser.Scene {
         mainCam.startFollow(this.player, true, 0.7, 0.08);
         mainCam.setBounds(0, 0, this.worldWidth, this.worldHeight);
     }
+
+    addTrigger(x, onFire) {
+        this.triggers.push({ x, onFire, fired: false });
+    }
     update(time, delta) {
         this.delta = delta;
         this.player.handleInput(this, this.keys, delta);
@@ -104,6 +111,14 @@ export default class game extends Phaser.Scene {
                 }
             }
         });
+        const px = this.player.body.center.x;
+        for (const t of this.triggers) {
+            if (!t.fired && px > t.x) {
+                t.fired = true;
+                t.onFire(this.scene);
+            }
+        }
+
         this.bullet_group.getChildren().forEach((bullet) => {
             bullet.checkOoB(this);
         });
