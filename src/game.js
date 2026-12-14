@@ -46,10 +46,12 @@ export default class game extends Phaser.Scene {
         this.cooldown_box = this.add.rectangle(100, 100, 150, 30, 0x0000).setDepth(1000).setScrollFactor(0);
         this.cooldown = this.add.rectangle(244, 100, 144, 24, 0xff2626).setDepth(1000).setScrollFactor(0);
 
-        this.hp_box = this.add.rectangle(1300, 100, 50, 150, 0x0000).setDepth(1000).setScrollFactor(0);
-        this.hp = this.add.rectangle(1300, 244, 44, 144, 0xff2626).setDepth(1000).setScrollFactor(0);
+        //this.hp_box = this.add.rectangle(1300, 100, 50, 150, 0x0000).setDepth(1000).setScrollFactor(0);
+        //this.hp = this.add.rectangle(1300, 244, 44, 144, 0xff2626).setDepth(1000).setScrollFactor(0);
 
-
+        this.hp_label = this.add.text(12, 150, 'HP:0', {
+            ...STYLE, fontSize: '40px', color: '#000000', align: 'center', lineSpacing: 15
+        }).setDepth(1000).setScrollFactor(0);
 
         this.fpsText = this.add.text(30, 12, 'FPS: 0', {
             fontSize: '18px',
@@ -109,8 +111,9 @@ export default class game extends Phaser.Scene {
         this.cooldown.width = - (this.player.shoot_interval - this.player.shoot_delay)
             / this.player.shoot_interval * 144;
 
-        this.hp.height = - (this.player.hp)
-            / this.player.total_hp * 144;
+        this.hp_label.setText(`HP:${this.player.hp}`);
+        // this.hp.height = - (this.player.hp)
+        //     / this.player.total_hp * 144;
 
         const view = this.cameras.main.worldView;
         const fps = Math.round(this.game.loop.actualFps);
