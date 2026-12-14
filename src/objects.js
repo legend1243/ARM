@@ -1,4 +1,4 @@
-import { playSfx,STYLE } from "./assets.js";
+import { playSfx, STYLE } from "./assets.js";
 
 class object extends Phaser.Physics.Arcade.Image {
     constructor(scene, x, y, texture, sizeX = 16, sizeY = 16, displayFactor = 1) {
@@ -64,7 +64,7 @@ export class player extends object {
         }
         if (this.invincible > 0) {
             this.invincible = Math.max(0, this.invincible - delta);
-            scene.shakeWorld(30, 0.01);
+            //scene.shakeWorld(30, 0.01);
             this.setAlpha(Math.floor(this.invincible / 80) % 2 ? 0.4 : 1);
         }
         if (keys.d.isDown) {
@@ -240,9 +240,9 @@ export class crank extends object {
         this.sizeY = sizeY;
         this.body.setImmovable(true);
         this.body.setAllowGravity(false);
-        this.handle = new handle(scene, this.body.center.x, this.body.center.y-121/2, 'handle', 36, 151
+        this.handle = new handle(scene, this.body.center.x, this.body.center.y - 121 / 2, 'handle', 36, 151
         );
-        this.crank_label = scene.add.text(this.body.center.x, this.body.center.y+sizeY/2, 'crank', {
+        this.crank_label = scene.add.text(this.body.center.x, this.body.center.y + sizeY / 2, 'crank', {
             ...STYLE, fontSize: '30px', color: '#000000', align: 'center', lineSpacing: 15
         }).setOrigin(0.5).setDepth(21);
 
@@ -264,6 +264,38 @@ export class crank extends object {
 
 }
 
+export class puppet extends object {
+    constructor(scene, x, y, texture, sizeX, sizeY) {
+        super(scene, x, y, texture, sizeX, sizeY, 1);
+        this.sizeX = sizeX;
+        this.sizeY = sizeY;
+        this.body.setImmovable(true);
+        this.body.setAllowGravity(false);
+        this.handle = new handle(scene, this.body.center.x, this.body.center.y - 121 / 2, 'handle', 36, 151
+        );
+        this.crank_label = scene.add.text(this.body.center.x, this.body.center.y + sizeY / 2, 'crank', {
+            ...STYLE, fontSize: '30px', color: '#000000', align: 'center', lineSpacing: 15
+        }).setOrigin(0.5).setDepth(21);
+
+        this.setInteractive();
+        this.on('pointerover', () => {
+            this.setDisplaySize(this.sizeX * 1.2, this.sizeY * 1.2)
+            this.handle.setDisplaySize(this.handle.sizeX * 1.2, this.handle.sizeY * 1.2)
+            this.crank_label.setVisible(false);
+        });
+        this.on('pointerout', () => {
+            this.setDisplaySize(this.sizeX, this.sizeY)
+            this.handle.setDisplaySize(this.handle.sizeX, this.handle.sizeY)
+            this.crank_label.setVisible(true);
+        });
+        this.on('pointerdown', () => {
+            this.handle.rotate(360);
+        });
+    }
+
+}
+
+
 class handle extends object {
     constructor(scene, x, y, texture, sizeX, sizeY) {
         super(scene, x, y, texture, sizeX, sizeY, 1);
@@ -271,7 +303,7 @@ class handle extends object {
         this.sizeY = sizeY;
         this.body.setImmovable(true);
         this.body.setAllowGravity(false);
-        this.setOrigin(0.5,0);
+        this.setOrigin(0.5, 0);
     }
     rotate(degree) {
         this.scene.tweens.add({
@@ -291,7 +323,7 @@ export class enemy extends object {
         this.body.setAllowGravity(true);
         this.body.setGravityY(600);
         this.setCollideWorldBounds(true);
-
+        this.flash = 0;
         this.sentient_level = 0;
         this.dashTime = 0;
         this.dashCooldown = 0;
@@ -305,6 +337,8 @@ export class enemy extends object {
     onHit(scene, damage) {
         this.hp -= damage;
         const hp = this.total_hp;
+        this.flash = 300;
+
         if (this.hp <= 0) {
             scene.shakeWorld(150, 0.15);
             scene.enemy_group.remove(this);
@@ -324,6 +358,10 @@ export class enemy extends object {
         return this.atk;
     }
     sentientMove(player, delta) {
+        if (this.flash > 0) {
+            this.flash = Math.max(0, this.flash - delta);
+            this.setAlpha(Math.floor(this.flash / 60) % 2 ? 0.4 : 1);
+        }
         //console.log(this.sentient_level);
         switch (this.sentient_level) {
             case 0:

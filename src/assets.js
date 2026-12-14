@@ -7,9 +7,9 @@ export function load_images(scene) {
     scene.load.image('zombie', './assets/image/enemy.png');
     scene.load.image('ball', './assets/image/ball.png');
 
-    scene.load.image('crank','../assets/image/lift/crank.png');
-    scene.load.image('handle','../assets/image/lift/handle.png');
-    scene.load.image('lift','../assets/image/lift/lift.png');
+    scene.load.image('crank','./assets/image/lift/crank.png');
+    scene.load.image('handle','./assets/image/lift/handle.png');
+    scene.load.image('lift','./assets/image/lift/lift.png');
     //level 1
     scene.load.image('blood', './assets/image/level 1/blood1.png');
     scene.load.image('corpse', './assets/image/level 1/corpse.png');

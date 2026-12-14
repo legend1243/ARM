@@ -22,6 +22,9 @@ export default class lift extends Phaser.Scene {
         this.shoot_group = this.physics.add.group();
         this.crank = new crank(this, cx-290, 450, 'crank', 256, 256);
 
+        this.hp_label = this.add.text(12, 150, 'HP:0', {
+            ...STYLE, fontSize: '40px', color: '#000000', align: 'center', lineSpacing: 15
+        }).setDepth(21);
 
         this.level_indicate = this.add.text(cx, 170, 'Level\n1', {
             ...STYLE, fontSize: '50px', color: '#000000', align: 'center', lineSpacing: 15
@@ -35,6 +38,10 @@ export default class lift extends Phaser.Scene {
             default:
                 break;
         }
+    }
+    update(){
+        this.hp_label.setText(`HP:${this.player_hp}`);
+        this.level_indicate.setText(`Level\n${this.level}`);
     }
 
 }
