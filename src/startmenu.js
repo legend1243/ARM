@@ -8,10 +8,10 @@ export default class startmenu extends Phaser.Scene {
     create() {
         const { width, height } = this.scale;
         const cx = width / 2;
-        this.cameras.main.setBackgroundColor('#3498db');
+        this.cameras.main.setBackgroundColor('#60717d');
 
         this.titleText = this.add.text(cx, height * 0.3, 'Apocalypse \nRescue Mission', {
-            ...STYLE, fontSize: '70px', color: '#ffffff', align: 'center', lineSpacing: 15
+            ...STYLE, fontSize: '70px', color: '#881c1c', align: 'center', lineSpacing: 15
         }).setOrigin(0.5).setDepth(21);
 
         makeButton(this, cx, height * 0.75, 'START GAME', () => {
