@@ -15,7 +15,7 @@ export default class startmenu extends Phaser.Scene {
         }).setOrigin(0.5).setDepth(21);
 
         makeButton(this, cx, height * 0.75, 'START GAME', () => {
-            this.scene.start('game', { level: 1 , player_hp:100});
+            this.scene.start('game', { level: 8 , player_hp:100});
         }, { fontSize: '40px', color: '#ffffff' }).setDepth(21);
 
         this.tweens.add({
