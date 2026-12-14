@@ -10,6 +10,9 @@ export function load_images(scene) {
     scene.load.image('crank','../assets/image/lift/crank.png');
     scene.load.image('handle','../assets/image/lift/handle.png');
     scene.load.image('lift','../assets/image/lift/lift.png');
+    scene.load.image('base','../assets/image/crank choice/base.png');
+    scene.load.image('lever', '../assets/image/crank choice/lever.png');
+
     //level 1
     scene.load.image('blood', './assets/image/level 1/blood1.png');
     scene.load.image('corpse', './assets/image/level 1/corpse.png');
@@ -48,11 +51,12 @@ export function load_images(scene) {
     scene.load.image('door4', './assets/image/level 4/door.png');
     scene.load.image('level 4 bg', './assets/image/level 4/level 4 bg.png');
     scene.load.image('restricted access4', './assets/image/level 4/restricted access.png');
+    scene.load.image('table4', './assets/image/level 4/table4.png');
 
     //level 5
     scene.load.image('level 5 bg', './assets/image/level 5/level 5 bg.png');
     scene.load.image('blood', './assets/image/level 5/blood.png');
-    scene.load.image('door lock5', './assets/image/level 5/door lock.png');
+    scene.load.image('door lock5', './assets/image/level 5/doorlock.png');
     scene.load.image('door5', './assets/image/level 5/door.png');
     scene.load.image('restricted access5', './assets/image/level 5/restricted access.png');
     scene.load.image('table5', './assets/image/level 5/table.png');
