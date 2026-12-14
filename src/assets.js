@@ -5,6 +5,7 @@ export function load_images(scene) {
     scene.load.image('femalescientist', './assets/image/female scientist.png');
     scene.load.image('malescientist', './assets/image/malescientist.png');
     scene.load.image('zombie', './assets/image/enemy.png');
+    scene.load.image('boss', './assets/image/boss.png');
     scene.load.image('ball', './assets/image/ball.png');
 
     scene.load.image('crank','./assets/image/lift/crank.png');
@@ -90,11 +91,11 @@ export function load_images(scene) {
 
     //level 9
     scene.load.image('level 9 bg', './assets/image/level 9/level 9 bg.png');
-    scene.load.image('door lock9', './assets/image/level 9/door lock.png');
+    scene.load.image('door lock9', './assets/image/level 9/doorlock.png');
     scene.load.image('door9', './assets/image/level 9/door.png');
-    scene.load.image('printer', './assets/image/level 9/printer.png');
+    scene.load.image('printer9', './assets/image/level 9/printer.png');
     scene.load.image('storeroom9', './assets/image/level 9/storeroom.png');
-    scene.load.image('table', './assets/image/level 9/table.png');
+    scene.load.image('table9', './assets/image/level 9/table.png');
     scene.load.image('water dispenser', './assets/image/level 9/water dispenser.png');
 
     //level 10

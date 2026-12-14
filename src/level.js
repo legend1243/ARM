@@ -57,7 +57,7 @@ export class levels {
         });
 
         const dummies = [
-            { x: 1800, y: scene.worldHeight - 100, texture: 'corpse', sx: 280, sy: 135 },
+            { x: 1800, y: scene.worldHeight - 100, texture: 'corpse', sx: 300, sy: 135 },
         ];
 
         dummies.forEach(e => {
@@ -122,7 +122,7 @@ export class levels {
         });
 
         const dummies = [
-            //{ x: 1800, y: scene.worldHeight - 100, texture: 'corpse', sx: 280, sy: 135 },
+            //{ x: 1800, y: scene.worldHeight - 100, texture: 'corpse', sx: 300, sy: 135 },
         ];
 
         dummies.forEach(e => {
@@ -188,7 +188,7 @@ export class levels {
         });
 
         const dummies = [
-            //{ x: 1800, y: scene.worldHeight - 100, texture: 'corpse', sx: 280, sy: 135 },
+            //{ x: 1800, y: scene.worldHeight - 100, texture: 'corpse', sx: 300, sy: 135 },
         ];
 
         dummies.forEach(e => {
@@ -256,7 +256,7 @@ export class levels {
         });
 
         const dummies = [
-            //{ x: 1800, y: scene.worldHeight - 100, texture: 'corpse', sx: 280, sy: 135 },
+            //{ x: 1800, y: scene.worldHeight - 100, texture: 'corpse', sx: 300, sy: 135 },
         ];
 
         dummies.forEach(e => {
@@ -325,7 +325,7 @@ export class levels {
         });
 
         const dummies = [
-            //{ x: 1800, y: scene.worldHeight - 100, texture: 'corpse', sx: 280, sy: 135 },
+            //{ x: 1800, y: scene.worldHeight - 100, texture: 'corpse', sx: 300, sy: 135 },
         ];
 
         dummies.forEach(e => {
@@ -382,7 +382,7 @@ export class levels {
         scene.worldWidth = 6137 / 2;
         scene.worldHeight = 1347 / 2;
 
-        scene.background = scene.add.image(0, 0, 'level 5 bg').setOrigin(0, 0).setDepth(-100);
+        scene.background = scene.add.image(0, 0, 'level 6 bg').setOrigin(0, 0).setDepth(-100);
         scene.worldContainer.add(scene.background);
         scene.background.setDisplaySize(scene.worldWidth, scene.worldHeight);
 
@@ -394,7 +394,7 @@ export class levels {
         });
 
         const dummies = [
-            { x: 1500, y: scene.worldHeight - 100, texture: 'corpse', sx: 280, sy: 135 },
+            { x: 1400, y: scene.worldHeight - 100, texture: 'corpse', sx: 300, sy: 135 },
         ];
 
         dummies.forEach(e => {
@@ -402,12 +402,17 @@ export class levels {
         });
 
         const decorations = [
-            { x: 1500, y: scene.worldHeight - 328, texture: 'door6', sx: 250, sy: 400 },
-            { x: 1500, y: scene.worldHeight - 570, texture: 'electrical staff only', sx: 250, sy: 64 },
-            { x: 1700, y: scene.worldHeight - 320, texture: 'door lock6', sx: 45, sy: 50 },
-            { x: 290, y: scene.worldHeight - 300, texture: 'electrical box', sx: 160, sy: 190 },
-            { x: 450, y: scene.worldHeight - 300, texture: 'power indicator', sx: 100, sy: 190 },
             { x: 1600, y: scene.worldHeight - 70, texture: 'blood', sx: 220, sy: 75 },
+            { x: 1100, y: scene.worldHeight - 328, texture: 'door6', sx: 250, sy: 400},
+            { x: 1100, y: scene.worldHeight - 570, texture: 'electrical staff only', sx: 250, sy: 64},
+            { x: 1270, y: scene.worldHeight - 320, texture: 'door lock6', sx: 45, sy: 50},
+            { x: 450, y: scene.worldHeight - 300, texture: 'electrical box', sx: 150, sy: 190},
+            { x: 600, y: scene.worldHeight - 300, texture: 'power indicator', sx: 100, sy: 190},
+            { x: 1700, y: scene.worldHeight - 300, texture: 'server', sx: 120, sy: 390},
+            { x: 1870, y: scene.worldHeight - 300, texture: 'server', sx: 120, sy: 390},
+            { x: 2040, y: scene.worldHeight - 300, texture: 'server', sx: 120, sy: 390},
+            { x: 2210, y: scene.worldHeight - 300, texture: 'server', sx: 120, sy: 390},
+            { x: 2380, y: scene.worldHeight - 300, texture: 'server', sx: 120, sy: 390},
         ];
 
         decorations.forEach(e => {
@@ -447,6 +452,277 @@ export class levels {
         });
     }
 
+    level7(scene) {
+        scene.worldWidth = 6137 / 2;
+        scene.worldHeight = 1347 / 2;
+
+        scene.background = scene.add.image(0, 0, 'level 7 bg').setOrigin(0, 0).setDepth(-100);
+        scene.worldContainer.add(scene.background);
+        scene.background.setDisplaySize(scene.worldWidth, scene.worldHeight);
+    
+        const platforms = [
+            //{ x: 1000, y: scene.worldHeight - 110, texture: 'table', sx: 610, sy: 170},
+        ];
+        platforms.forEach(p=>{
+            this.setPlatform(scene, p.x,p.y,p.texture, p.sx, p.sy);
+        });
+
+        const dummies = [
+            //{ x: 1400, y: scene.worldHeight - 100, texture: 'corpse', sx: 300, sy: 135 },
+        ];
+
+        dummies.forEach(e => {
+            this.setDummy(scene, e.x, e.y, e.texture, e.sx, e.sy);
+        });
+
+        const decorations = [
+            { x: 2450, y: scene.worldHeight - 328, texture: 'door7', sx: 250, sy: 400},
+            { x: 2450, y: scene.worldHeight - 570, texture: 'storeroom7', sx: 250, sy: 64},
+            { x: 2620, y: scene.worldHeight - 320, texture: 'door lock7', sx: 45, sy: 50},
+            { x: 1080, y: scene.worldHeight - 330, texture: 'rack 1', sx: 580, sy: 460},
+            { x: 1730, y: scene.worldHeight - 330, texture: 'rack 2', sx: 580, sy: 460},
+        ];
+
+        decorations.forEach(e => {
+            this.setDecoration(scene, e.x, e.y, e.texture, e.sx, e.sy);
+        });
+
+        const enemies = [
+            { x: 1800, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 1300, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 2640, y: scene.worldHeight - 100, type: 'zombie1' },
+            { x: 2600, y: scene.worldHeight - 100, type: 'zombie3' },
+            { x: 2000, y: scene.worldHeight - 100, type: 'zombie2' },
+        ];
+
+
+
+        enemies.forEach(e => {
+            this.setEnemy(scene, e.x, e.y, e.type);
+        });
+
+        const beams = [
+            { x: 376, y: -180, sx: 350, sy: 850, hue: 0xc4cfff },
+            { x: 1083, y: -180, sx: 350, sy: 850, hue: 0xc4cfff },
+            { x: 1558, y: -180, sx: 350, sy: 850, hue: 0xc4cfff },
+            { x: 2272, y: -180, sx: 350, sy: 850, hue: 0xc4cfff },
+        ];
+
+        beams.forEach(b => {
+            this.setLights(scene, b.x, b.y, b.sx, b.sy, b.hue);
+        });
+
+        //bgm
+        playBGM(scene,'game_main',{
+            loop:true,
+            volume: 0.4
+        });
+    }
+
+    level8(scene) {
+        scene.worldWidth = 6137 / 2;
+        scene.worldHeight = 1347 / 2;
+
+        scene.background = scene.add.image(0, 0, 'level 8 bg').setOrigin(0, 0).setDepth(-100);
+        scene.worldContainer.add(scene.background);
+        scene.background.setDisplaySize(scene.worldWidth, scene.worldHeight);
+    
+        const platforms = [
+            //{ x: 1000, y: scene.worldHeight - 110, texture: 'table', sx: 610, sy: 170},
+        ];
+        platforms.forEach(p=>{
+            this.setPlatform(scene, p.x,p.y,p.texture, p.sx, p.sy);
+        });
+
+        const dummies = [
+            { x: 2250, y: scene.worldHeight - 100, texture: 'corpse8', sx: 300, sy: 135 },
+        ];
+
+        dummies.forEach(e => {
+            this.setDummy(scene, e.x, e.y, e.texture, e.sx, e.sy);
+        });
+
+        const decorations = [
+            { x: 2450, y: scene.worldHeight - 328, texture: 'door8', sx: 250, sy: 400},
+            { x: 2450, y: scene.worldHeight - 570, texture: 'samples', sx: 250, sy: 64},
+            { x: 2620, y: scene.worldHeight - 320, texture: 'door lock8', sx: 45, sy: 50},
+            { x: 1080, y: scene.worldHeight - 315, texture: 'breeder 1', sx: 370, sy: 440},
+            { x: 1660, y: scene.worldHeight - 310, texture: 'breeder 2', sx: 470, sy: 455},
+        ];
+
+        decorations.forEach(e => {
+            this.setDecoration(scene, e.x, e.y, e.texture, e.sx, e.sy);
+        });
+
+        const enemies = [
+            { x: 1800, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 1300, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 1200, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 2400, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 2100, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 800, y: scene.worldHeight - 100, type: 'zombie2' },
+        ];
+
+
+
+        enemies.forEach(e => {
+            this.setEnemy(scene, e.x, e.y, e.type);
+        });
+
+        const beams = [
+            { x: 376, y: -180, sx: 350, sy: 850, hue: 0xc4cfff },
+            { x: 1083, y: -180, sx: 350, sy: 850, hue: 0xc4cfff },
+            { x: 1558, y: -180, sx: 350, sy: 850, hue: 0xc4cfff },
+            { x: 2272, y: -180, sx: 350, sy: 850, hue: 0xc4cfff },
+        ];
+
+        beams.forEach(b => {
+            this.setLights(scene, b.x, b.y, b.sx, b.sy, b.hue);
+        });
+
+        //bgm
+        playBGM(scene,'game_main',{
+            loop:true,
+            volume: 0.4
+        });
+    }
+
+    level9(scene) {
+        scene.worldWidth = 6137 / 2;
+        scene.worldHeight = 1347 / 2;
+
+        scene.background = scene.add.image(0, 0, 'level 9 bg').setOrigin(0, 0).setDepth(-100);
+        scene.worldContainer.add(scene.background);
+        scene.background.setDisplaySize(scene.worldWidth, scene.worldHeight);
+    
+        const platforms = [
+            { x: 1800, y: scene.worldHeight - 120, texture: 'table9', sx: 330, sy: 195},
+            { x: 1400, y: scene.worldHeight - 120, texture: 'table9', sx: 330, sy: 195},
+            { x: 1000, y: scene.worldHeight - 120, texture: 'table9', sx: 330, sy: 195},
+            { x: 600, y: scene.worldHeight - 120, texture: 'table9', sx: 330, sy: 195},
+        ];
+        platforms.forEach(p=>{
+            this.setPlatform(scene, p.x,p.y,p.texture, p.sx, p.sy);
+        });
+
+        const decorations = [
+            { x: 2150, y: scene.worldHeight - 180, texture: 'printer9', sx: 260, sy: 300},
+            { x: 2400, y: scene.worldHeight - 180, texture: 'printer9', sx: 260, sy: 300},
+            { x: 2750, y: scene.worldHeight - 328, texture: 'door9', sx: 250, sy: 400},
+            { x: 2750, y: scene.worldHeight - 570, texture: 'storeroom9', sx: 250, sy: 64},
+            { x: 2920, y: scene.worldHeight - 320, texture: 'door lock9', sx: 45, sy: 50},
+            { x: 270, y: scene.worldHeight - 170, texture: 'water dispenser', sx: 120, sy: 250},
+        ];
+
+        decorations.forEach(e => {
+            this.setDecoration(scene, e.x, e.y, e.texture, e.sx, e.sy);
+        });
+
+        const dummies = [
+            { x: 2250, y: scene.worldHeight - 90, texture: 'corpse', sx: 300, sy: 135 },
+            { x: 2550, y: scene.worldHeight - 90, texture: 'corpse8', sx: 300, sy: 135 },
+        ];
+
+        dummies.forEach(e => {
+            this.setDummy(scene, e.x, e.y, e.texture, e.sx, e.sy);
+        });
+
+        const enemies = [
+            { x: 1800, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 1300, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 1200, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 2400, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 2100, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 800, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 2200, y: scene.worldHeight - 100, type: 'zombie3' },
+        ];
+
+
+
+        enemies.forEach(e => {
+            this.setEnemy(scene, e.x, e.y, e.type);
+        });
+
+        const beams = [
+            { x: 376, y: -180, sx: 350, sy: 850, hue: 0xc4cfff },
+            { x: 1083, y: -180, sx: 350, sy: 850, hue: 0xc4cfff },
+            { x: 1558, y: -180, sx: 350, sy: 850, hue: 0xc4cfff },
+            { x: 2272, y: -180, sx: 350, sy: 850, hue: 0xc4cfff },
+        ];
+
+        beams.forEach(b => {
+            this.setLights(scene, b.x, b.y, b.sx, b.sy, b.hue);
+        });
+
+        //bgm
+        playBGM(scene,'game_main',{
+            loop:true,
+            volume: 0.4
+        });
+    }
+
+    level10(scene) {
+        scene.worldWidth = 6137 / 2;
+        scene.worldHeight = 1347 / 2;
+
+        scene.background = scene.add.image(0, 0, 'level 10 bg').setOrigin(0, 0).setDepth(-100);
+        scene.worldContainer.add(scene.background);
+        scene.background.setDisplaySize(scene.worldWidth, scene.worldHeight);
+    
+        const platforms = [
+            { x: 900, y: scene.worldHeight - 95, texture: 'table10', sx: 560, sy: 125},
+        ];
+        platforms.forEach(p=>{
+            this.setPlatform(scene, p.x,p.y,p.texture, p.sx, p.sy);
+        });
+
+        const decorations = [
+            { x: 900, y: scene.worldHeight - 420, texture: 'chart', sx: 500, sy: 300},
+            { x: 480, y: scene.worldHeight - 202, texture: 'plant2', sx: 130, sy: 270},
+            { x: 1280, y: scene.worldHeight - 202, texture: 'plant2', sx: 130, sy: 270},
+        ];
+
+        decorations.forEach(e => {
+            this.setDecoration(scene, e.x, e.y, e.texture, e.sx, e.sy);
+        });
+
+        const dummies = [
+            { x: 1400, y: scene.worldHeight - 90, texture: 'corpse8', sx: 300, sy: 135 },
+        ];
+
+        dummies.forEach(e => {
+            this.setDummy(scene, e.x, e.y, e.texture, e.sx, e.sy);
+        });
+
+        const enemies = [
+            { x: 1400, y: scene.worldHeight - 370, type: 'boss' },
+        ];
+
+
+
+        enemies.forEach(e => {
+            this.setEnemy(scene, e.x, e.y, e.type);
+        });
+
+        const beams = [
+            { x: 376, y: -180, sx: 350, sy: 850, hue: 0xc4cfff },
+            { x: 1083, y: -180, sx: 350, sy: 850, hue: 0xc4cfff },
+            { x: 1558, y: -180, sx: 350, sy: 850, hue: 0xc4cfff },
+            { x: 2272, y: -180, sx: 350, sy: 850, hue: 0xc4cfff },
+        ];
+
+        beams.forEach(b => {
+            this.setLights(scene, b.x, b.y, b.sx, b.sy, b.hue);
+        });
+
+        //bgm
+        playBGM(scene,'game_main',{
+            loop:true,
+            volume: 0.4
+        });
+    }
+
+
     setEnemy(scene, x, y, type) {
         scene.enemy_array = scene.enemy_array || [];
         let e;
@@ -466,6 +742,12 @@ export class levels {
             case 'zombie3':
                 e = new enemy(scene, x, y, 'zombie', 156, 280, 250).setDepth(100);
                 e.atk = 60;
+                e.sentient_level = 2;
+                scene.enemy_array.push(e);
+                break;
+            case 'boss':
+                e = new enemy(scene, x, y, 'boss', 306, 406, 250).setDepth(100);
+                e.atk = 75;
                 e.sentient_level = 2;
                 scene.enemy_array.push(e);
                 break;
