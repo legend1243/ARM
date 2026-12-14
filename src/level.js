@@ -696,6 +696,7 @@ export class levels {
 
         const enemies = [
             { x: 1400, y: scene.worldHeight - 370, type: 'boss' },
+            { x: 960, y: scene.worldHeight - 370, type: 'zombie2' },
         ];
 
 
@@ -754,8 +755,8 @@ export class levels {
         });
 
         const enemies = [
-            { x: 1200, y: scene.worldHeight - 100, type: 'zombie1' },
-            { x: 950, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 1500, y: scene.worldHeight - 100, type: 'zombie1' },
+            { x: 1250, y: scene.worldHeight - 100, type: 'zombie3' },
         ];
 
 
@@ -795,7 +796,7 @@ export class levels {
                 scene.enemy_array.push(e);
                 break;
             case 'boss':
-                e = new enemy(scene, x, y, 'boss', 306, 406, 250).setDepth(100);
+                e = new enemy(scene, x, y, 'boss', 306, 406, 750).setDepth(100);
                 e.atk = 75;
                 e.sentient_level = 2;
                 scene.enemy_array.push(e);

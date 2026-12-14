@@ -25,7 +25,7 @@ export default class game extends Phaser.Scene {
         this.enemy_array = [];
 
 
-        this.level = 11;
+        this.level = 1;
         this.levels = new levels(this, this.level);
 
         this.player = new player(this, 100, 100, 'player_left', 180, 280).setDepth(200);
