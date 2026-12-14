@@ -55,7 +55,7 @@ export function load_images(scene) {
     //level 5
     scene.load.image('level 5 bg', './assets/image/level 5/level 5 bg.png');
     scene.load.image('blood', './assets/image/level 5/blood.png');
-    scene.load.image('door lock5', './assets/image/level 5/doorlock.png');
+    scene.load.image('door lock5', './assets/image/level 5/door lock.png');
     scene.load.image('door5', './assets/image/level 5/door.png');
     scene.load.image('restricted access5', './assets/image/level 5/restricted access.png');
     scene.load.image('table5', './assets/image/level 5/table.png');
