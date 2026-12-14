@@ -18,11 +18,10 @@ class object extends Phaser.Physics.Arcade.Image {
 
 
 export class player extends object {
-    constructor(scene, x, y, texture, sizeX, sizeY) {
+    constructor(scene, x, y, texture, sizeX, sizeY,hp) {
 
         super(scene, x, y, texture, sizeX, sizeY, 1);
-        this.total_hp = 100;
-        this.hp = 100;
+        this.hp = hp;
         this.speed = 300;
         this.direction = 1;
         this.velX = 0;
@@ -228,7 +227,7 @@ export class dummy extends object {
     }
     onHit(scene, damage) {
         this.hp -= damage;
-        console.log(this.hp);
+        //console.log(this.hp);
         if (this.hp <= 0) {
             scene.shakeWorld(150, 0.15);
             this.destroy();
@@ -456,7 +455,7 @@ export class enemy extends object {
         const dir = Math.sign(dx);
 
         if (this.dashTime > 0) {
-            console.log("Hi");
+            //console.log("Hi");
             this.setVelocityX(dir * this.speed * 5);
             return;
         }
@@ -533,7 +532,7 @@ export class portal extends object {
         this.updateBar();
     }
     handleOUT(scene,delta) {
-        console.log(this.e_countdown);
+        //console.log(this.e_countdown);
         if (this.e.isDown && this.e_countdown <= 0) {
             
             this.e_countdown = this.e_interval;
@@ -544,7 +543,8 @@ export class portal extends object {
         }
         if(this.hp <=0){
             scene.shakeWorld(150, 0.15);
-            scene.scene.start('game', { level: scene.level+=1, hp: scene.player.hp });
+            //console.log(scene.player.hp);
+            scene.scene.start('game', { level: scene.level+=1, player_hp: scene.player.hp });
         }
         this.updateBar()
     }

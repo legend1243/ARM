@@ -7,6 +7,7 @@ export default class game extends Phaser.Scene {
         super({ key: 'game' });
     }
     init(data) {
+        //console.log(data.player_hp);
         this.level = data.level ?? 1;
         this.player_hp = data.player_hp ?? 100;
     }
@@ -29,9 +30,9 @@ export default class game extends Phaser.Scene {
         //this.level = 9;
         this.levels = new levels(this, this.level);
 
-        this.player = new player(this, 100, 100, 'player_left', 180, 280).setDepth(200);
+        this.player = new player(this, 100, 100, 'player_left', 180, 280, this.player_hp).setDepth(200);
         this.player.hp = this.player_hp;
-        console.log(this.player_hp);
+        //console.log(this.player_hp);
         this.player.creative_mode = false;
         this.bullet_group = this.physics.add.group();
 
