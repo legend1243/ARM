@@ -56,8 +56,10 @@ export class levels {
             this.setPlatform(scene, p.x, p.y, p.texture, p.sx, p.sy);
         });
 
+        scene.portal = new portal(scene,2850,scene.worldHeight - 324,'lift door',250,400);
+
         const dummies = [
-            { x: 1800, y: scene.worldHeight - 100, texture: 'corpse', sx: 300, sy: 135 },
+            { x: 1900, y: scene.worldHeight - 100, texture: 'corpse', sx: 300, sy: 135 },
         ];
 
         dummies.forEach(e => {
@@ -78,9 +80,22 @@ export class levels {
         const enemies = [
             { x: 1600, y: scene.worldHeight - 100, type: 'zombie2' },
             { x: 1800, y: scene.worldHeight - 100, type: 'zombie1' },
-            { x: 1300, y: scene.worldHeight - 100, type: 'zombie1' },
-            { x: 1900, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 1400, y: scene.worldHeight - 100, type: 'zombie1' },
+            { x: 1900, y: scene.worldHeight - 100, type: 'zombie3' },
         ];
+
+        const enemy_triggered = [
+            //{ x: 1600, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 2000, y: scene.worldHeight - 100, type: 'zombie1' },
+            { x: 2400, y: scene.worldHeight - 100, type: 'zombie1' },
+            //{ x: 1900, y: scene.worldHeight - 100, type: 'zombie2' },
+        ];
+
+        scene.addTrigger(1000,()=>{
+            enemy_triggered.forEach(e => {
+                this.setEnemy(scene,e.x,e.y,e.type);
+            });
+        });
 
         enemies.forEach(e => {
             this.setEnemy(scene, e.x, e.y, e.type);
@@ -121,6 +136,8 @@ export class levels {
             this.setPlatform(scene, p.x, p.y, p.texture, p.sx, p.sy);
         });
 
+        scene.portal = new portal(scene,2850,scene.worldHeight - 324,'lift door',250,400);
+
         const dummies = [
             //{ x: 1800, y: scene.worldHeight - 100, texture: 'corpse', sx: 300, sy: 135 },
         ];
@@ -142,12 +159,26 @@ export class levels {
         });
 
         const enemies = [
-            { x: 1600, y: scene.worldHeight - 100, type: 'zombie2' },
-            { x: 1800, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 700, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 800, y: scene.worldHeight - 100, type: 'zombie2' },
             { x: 1300, y: scene.worldHeight - 100, type: 'zombie1' },
             { x: 1900, y: scene.worldHeight - 100, type: 'zombie2' },
+            //{ x: 2400, y: scene.worldHeight - 100, type: 'zombie2' },
+        ];
+
+        const enemy_triggered = [
+            { x: 1800, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 2000, y: scene.worldHeight - 100, type: 'zombie2' },
+            //{ x: 1300, y: scene.worldHeight - 100, type: 'zombie1' },
+            //{ x: 1900, y: scene.worldHeight - 100, type: 'zombie2' },
             { x: 2400, y: scene.worldHeight - 100, type: 'zombie2' },
         ];
+
+        scene.addTrigger(1000,()=>{
+            enemy_triggered.forEach(e => {
+                this.setEnemy(scene,e.x,e.y,e.type);
+            });
+        });
 
         enemies.forEach(e => {
             this.setEnemy(scene, e.x, e.y, e.type);
@@ -187,6 +218,8 @@ export class levels {
             this.setPlatform(scene, p.x, p.y, p.texture, p.sx, p.sy);
         });
 
+        scene.portal = new portal(scene,2850,scene.worldHeight - 324,'lift door',250,400);
+
         const dummies = [
             //{ x: 1800, y: scene.worldHeight - 100, texture: 'corpse', sx: 300, sy: 135 },
         ];
@@ -208,13 +241,26 @@ export class levels {
         const enemies = [
             { x: 1600, y: scene.worldHeight - 400, type: 'zombie2' },
             { x: 760, y: scene.worldHeight - 100, type: 'zombie1' },
-            { x: 790, y: scene.worldHeight - 100, type: 'zombie1' },
+            //{ x: 790, y: scene.worldHeight - 100, type: 'zombie1' },
             { x: 1300, y: scene.worldHeight - 400, type: 'zombie1' },
             { x: 2640, y: scene.worldHeight - 350, type: 'zombie2' },
             { x: 2700, y: scene.worldHeight - 350, type: 'zombie3' },
         ];
 
+        const enemy_triggered = [
+            //{ x: 1600, y: scene.worldHeight - 400, type: 'zombie2' },
+            //{ x: 760, y: scene.worldHeight - 100, type: 'zombie1' },
+            { x: 790, y: scene.worldHeight - 100, type: 'zombie1' },
+            { x: 1300, y: scene.worldHeight - 400, type: 'zombie1' },
+            { x: 2640, y: scene.worldHeight - 350, type: 'zombie2' },
+            //{ x: 2700, y: scene.worldHeight - 350, type: 'zombie3' },
+        ];
 
+        scene.addTrigger(1000,()=>{
+            enemy_triggered.forEach(e => {
+                this.setEnemy(scene,e.x,e.y,e.type);
+            });
+        });
 
         enemies.forEach(e => {
             this.setEnemy(scene, e.x, e.y, e.type);
@@ -255,6 +301,8 @@ export class levels {
             this.setPlatform(scene, p.x, p.y, p.texture, p.sx, p.sy);
         });
 
+        scene.portal = new portal(scene,2850,scene.worldHeight - 324,'lift door',250,400);
+
         const dummies = [
             //{ x: 1800, y: scene.worldHeight - 100, texture: 'corpse', sx: 300, sy: 135 },
         ];
@@ -266,7 +314,7 @@ export class levels {
         const decorations = [
             { x: 2520, y: scene.worldHeight - 328, texture: 'door4', sx: 250, sy: 400 },
             { x: 2520, y: scene.worldHeight - 570, texture: 'restricted access4', sx: 250, sy: 64 },
-            { x: 2700, y: scene.worldHeight - 320, texture: 'door lock4', sx: 45, sy: 50 },
+            //{ x: 2700, y: scene.worldHeight - 320, texture: 'door lock4', sx: 45, sy: 50 },
             { x: 640, y: scene.worldHeight - 340, texture: 'blackboard', sx: 450, sy: 240 },
             { x: 780, y: scene.worldHeight - 140, texture: 'book', sx: 65, sy: 28 },
         ];
@@ -278,13 +326,26 @@ export class levels {
         const enemies = [
             { x: 1600, y: scene.worldHeight - 400, type: 'zombie3' },
             { x: 900, y: scene.worldHeight - 400, type: 'zombie1' },
-            { x: 820, y: scene.worldHeight - 400, type: 'zombie2' },
-            { x: 1300, y: scene.worldHeight - 400, type: 'zombie1' },
-            { x: 2640, y: scene.worldHeight - 350, type: 'zombie2' },
+            //{ x: 820, y: scene.worldHeight - 400, type: 'zombie2' },
+            //{ x: 1300, y: scene.worldHeight - 400, type: 'zombie1' },
+            { x: 2600, y: scene.worldHeight - 350, type: 'zombie2' },
             { x: 2700, y: scene.worldHeight - 350, type: 'zombie3' },
         ];
 
+        const enemy_triggered = [
+            //{ x: 1600, y: scene.worldHeight - 400, type: 'zombie3' },
+            //{ x: 900, y: scene.worldHeight - 400, type: 'zombie1' },
+            { x: 820, y: scene.worldHeight - 400, type: 'zombie2' },
+            { x: 1300, y: scene.worldHeight - 400, type: 'zombie1' },
+            { x: 2600, y: scene.worldHeight - 350, type: 'zombie2' },
+            //{ x: 2700, y: scene.worldHeight - 350, type: 'zombie3' },
+        ];
 
+        scene.addTrigger(1000,()=>{
+            enemy_triggered.forEach(e => {
+                this.setEnemy(scene,e.x,e.y,e.type);
+            });
+        });
 
         enemies.forEach(e => {
             this.setEnemy(scene, e.x, e.y, e.type);
@@ -324,6 +385,8 @@ export class levels {
             this.setPlatform(scene, p.x, p.y, p.texture, p.sx, p.sy);
         });
 
+        scene.portal = new portal(scene,2850,scene.worldHeight - 324,'lift door',250,400);
+
         const dummies = [
             //{ x: 1800, y: scene.worldHeight - 100, texture: 'corpse', sx: 300, sy: 135 },
         ];
@@ -348,13 +411,26 @@ export class levels {
         const enemies = [
             { x: 1800, y: scene.worldHeight - 400, type: 'zombie3' },
             { x: 900, y: scene.worldHeight - 400, type: 'zombie1' },
+            //{ x: 820, y: scene.worldHeight - 400, type: 'zombie2' },
+            { x: 1300, y: scene.worldHeight - 400, type: 'zombie2' },
+            { x: 2640, y: scene.worldHeight - 350, type: 'zombie2' },
+            //{ x: 2600, y: scene.worldHeight - 350, type: 'zombie3' },
+        ];
+
+        const enemy_triggered = [
+            //{ x: 1800, y: scene.worldHeight - 400, type: 'zombie3' },
+            //{ x: 900, y: scene.worldHeight - 400, type: 'zombie1' },
             { x: 820, y: scene.worldHeight - 400, type: 'zombie2' },
             { x: 1300, y: scene.worldHeight - 400, type: 'zombie2' },
             { x: 2640, y: scene.worldHeight - 350, type: 'zombie2' },
             { x: 2600, y: scene.worldHeight - 350, type: 'zombie3' },
         ];
 
-
+        scene.addTrigger(1000,()=>{
+            enemy_triggered.forEach(e => {
+                this.setEnemy(scene,e.x,e.y,e.type);
+            });
+        });
 
         enemies.forEach(e => {
             this.setEnemy(scene, e.x, e.y, e.type);
@@ -393,6 +469,8 @@ export class levels {
             this.setPlatform(scene, p.x, p.y, p.texture, p.sx, p.sy);
         });
 
+        scene.portal = new portal(scene,2850,scene.worldHeight - 324,'lift door',250,400);
+
         const dummies = [
             { x: 1400, y: scene.worldHeight - 100, texture: 'corpse', sx: 300, sy: 135 },
         ];
@@ -420,15 +498,28 @@ export class levels {
         });
 
         const enemies = [
-            { x: 1800, y: scene.worldHeight - 400, type: 'zombie3' },
-            { x: 900, y: scene.worldHeight - 400, type: 'zombie1' },
+            { x: 1200, y: scene.worldHeight - 400, type: 'zombie3' },
+            { x: 800, y: scene.worldHeight - 400, type: 'zombie1' },
             { x: 820, y: scene.worldHeight - 400, type: 'zombie2' },
             { x: 1300, y: scene.worldHeight - 400, type: 'zombie2' },
-            { x: 2640, y: scene.worldHeight - 350, type: 'zombie2' },
-            { x: 2600, y: scene.worldHeight - 350, type: 'zombie3' },
+            //{ x: 2240, y: scene.worldHeight - 350, type: 'zombie2' },
+            { x: 2300, y: scene.worldHeight - 350, type: 'zombie3' },
         ];
 
+        const enemy_triggered = [
+            //{ x: 1200, y: scene.worldHeight - 400, type: 'zombie3' },
+            { x: 800, y: scene.worldHeight - 400, type: 'zombie1' },
+            //{ x: 820, y: scene.worldHeight - 400, type: 'zombie2' },
+            //{ x: 1300, y: scene.worldHeight - 400, type: 'zombie2' },
+            { x: 2240, y: scene.worldHeight - 350, type: 'zombie2' },
+            { x: 2300, y: scene.worldHeight - 350, type: 'zombie3' },
+        ];
 
+        scene.addTrigger(1000,()=>{
+            enemy_triggered.forEach(e => {
+                this.setEnemy(scene,e.x,e.y,e.type);
+            });
+        });
 
         enemies.forEach(e => {
             this.setEnemy(scene, e.x, e.y, e.type);
@@ -467,6 +558,8 @@ export class levels {
             this.setPlatform(scene, p.x,p.y,p.texture, p.sx, p.sy);
         });
 
+        scene.portal = new portal(scene,2850,scene.worldHeight - 324,'lift door',250,400);
+
         const dummies = [
             //{ x: 1400, y: scene.worldHeight - 100, texture: 'corpse', sx: 300, sy: 135 },
         ];
@@ -490,12 +583,28 @@ export class levels {
         const enemies = [
             { x: 1800, y: scene.worldHeight - 100, type: 'zombie2' },
             { x: 1300, y: scene.worldHeight - 100, type: 'zombie2' },
+            //{ x: 2640, y: scene.worldHeight - 100, type: 'zombie1' },
+            //{ x: 2600, y: scene.worldHeight - 100, type: 'zombie3' },
+            //{ x: 2000, y: scene.worldHeight - 100, type: 'zombie2' },
+            //{ x: 2100, y: scene.worldHeight - 100, type: 'zombie3' },
+            { x: 800, y: scene.worldHeight - 100, type: 'zombie2' },
+        ];
+
+        const enemy_triggered = [
+            //{ x: 1800, y: scene.worldHeight - 100, type: 'zombie2' },
+            //{ x: 1300, y: scene.worldHeight - 100, type: 'zombie2' },
             { x: 2640, y: scene.worldHeight - 100, type: 'zombie1' },
             { x: 2600, y: scene.worldHeight - 100, type: 'zombie3' },
             { x: 2000, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 2100, y: scene.worldHeight - 100, type: 'zombie3' },
+            //{ x: 800, y: scene.worldHeight - 100, type: 'zombie2' },
         ];
 
-
+        scene.addTrigger(1000,()=>{
+            enemy_triggered.forEach(e => {
+                this.setEnemy(scene,e.x,e.y,e.type);
+            });
+        });
 
         enemies.forEach(e => {
             this.setEnemy(scene, e.x, e.y, e.type);
@@ -534,6 +643,8 @@ export class levels {
             this.setPlatform(scene, p.x,p.y,p.texture, p.sx, p.sy);
         });
 
+        scene.portal = new portal(scene,2850,scene.worldHeight - 324,'lift door',250,400);
+
         const dummies = [
             { x: 2250, y: scene.worldHeight - 100, texture: 'corpse8', sx: 300, sy: 135 },
         ];
@@ -546,8 +657,8 @@ export class levels {
             { x: 2450, y: scene.worldHeight - 328, texture: 'door8', sx: 250, sy: 400},
             { x: 2450, y: scene.worldHeight - 570, texture: 'samples', sx: 250, sy: 64},
             { x: 2620, y: scene.worldHeight - 320, texture: 'door lock8', sx: 45, sy: 50},
-            { x: 1080, y: scene.worldHeight - 315, texture: 'breeder 1', sx: 370, sy: 440},
-            { x: 1660, y: scene.worldHeight - 310, texture: 'breeder 2', sx: 470, sy: 455},
+            { x: 1080, y: scene.worldHeight - 315, texture: 'breeder 1', sx: 330, sy: 440},
+            { x: 1660, y: scene.worldHeight - 310, texture: 'breeder 2', sx: 430, sy: 455},
         ];
 
         decorations.forEach(e => {
@@ -557,13 +668,26 @@ export class levels {
         const enemies = [
             { x: 1800, y: scene.worldHeight - 100, type: 'zombie2' },
             { x: 1300, y: scene.worldHeight - 100, type: 'zombie2' },
+            //{ x: 1200, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 700, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 850, y: scene.worldHeight - 100, type: 'zombie2' },
+            //{ x: 800, y: scene.worldHeight - 100, type: 'zombie2' },
+        ];
+
+        const enemy_triggered = [
+            //{ x: 1800, y: scene.worldHeight - 100, type: 'zombie2' },
+            //{ x: 1300, y: scene.worldHeight - 100, type: 'zombie2' },
             { x: 1200, y: scene.worldHeight - 100, type: 'zombie2' },
             { x: 2400, y: scene.worldHeight - 100, type: 'zombie2' },
             { x: 2100, y: scene.worldHeight - 100, type: 'zombie2' },
             { x: 800, y: scene.worldHeight - 100, type: 'zombie2' },
         ];
 
-
+        scene.addTrigger(1000,()=>{
+            enemy_triggered.forEach(e => {
+                this.setEnemy(scene,e.x,e.y,e.type);
+            });
+        });
 
         enemies.forEach(e => {
             this.setEnemy(scene, e.x, e.y, e.type);
@@ -596,21 +720,23 @@ export class levels {
         scene.background.setDisplaySize(scene.worldWidth, scene.worldHeight);
     
         const platforms = [
-            { x: 1800, y: scene.worldHeight - 100, texture: 'table9', sx: 330, sy: 195},
-            { x: 1400, y: scene.worldHeight - 100, texture: 'table9', sx: 330, sy: 195},
-            { x: 1000, y: scene.worldHeight - 100, texture: 'table9', sx: 330, sy: 195},
-            { x: 600, y: scene.worldHeight - 100, texture: 'table9', sx: 330, sy: 195},
+            { x: 1700, y: scene.worldHeight - 100, texture: 'table9', sx: 330, sy: 195},
+            { x: 1300, y: scene.worldHeight - 100, texture: 'table9', sx: 330, sy: 195},
+            { x: 900, y: scene.worldHeight - 100, texture: 'table9', sx: 330, sy: 195},
+            { x: 500, y: scene.worldHeight - 100, texture: 'table9', sx: 330, sy: 195},
         ];
         platforms.forEach(p=>{
             this.setPlatform(scene, p.x,p.y,p.texture, p.sx, p.sy);
         });
 
+        scene.portal = new portal(scene,2850,scene.worldHeight - 324,'lift door',250,400);
+
         const decorations = [
-            { x: 2150, y: scene.worldHeight - 180, texture: 'printer9', sx: 260, sy: 300},
-            { x: 2400, y: scene.worldHeight - 180, texture: 'printer9', sx: 260, sy: 300},
-            { x: 2750, y: scene.worldHeight - 328, texture: 'door9', sx: 250, sy: 400},
-            { x: 2750, y: scene.worldHeight - 570, texture: 'storeroom9', sx: 250, sy: 64},
-            { x: 2920, y: scene.worldHeight - 320, texture: 'door lock9', sx: 45, sy: 50},
+            { x: 2170, y: scene.worldHeight - 180, texture: 'printer9', sx: 260, sy: 300},
+            { x: 1950, y: scene.worldHeight - 180, texture: 'printer9', sx: 260, sy: 300},
+            { x: 2450, y: scene.worldHeight - 328, texture: 'door9', sx: 250, sy: 400},
+            { x: 2450, y: scene.worldHeight - 570, texture: 'storeroom9', sx: 250, sy: 64},
+            { x: 2620, y: scene.worldHeight - 320, texture: 'door lock9', sx: 45, sy: 50},
             { x: 270, y: scene.worldHeight - 170, texture: 'water dispenser', sx: 120, sy: 250},
         ];
 
@@ -628,17 +754,17 @@ export class levels {
         });
 
         const enemies = [
-            { x: 1800, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 700, y: scene.worldHeight - 100, type: 'zombie2' },
             { x: 1300, y: scene.worldHeight - 100, type: 'zombie2' },
-            { x: 1200, y: scene.worldHeight - 100, type: 'zombie2' },
-            { x: 2400, y: scene.worldHeight - 100, type: 'zombie2' },
-            { x: 2100, y: scene.worldHeight - 100, type: 'zombie2' },
-            { x: 800, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 1100, y: scene.worldHeight - 100, type: 'zombie2' },
+            //{ x: 2400, y: scene.worldHeight - 100, type: 'zombie2' },
+            //{ x: 2100, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 860, y: scene.worldHeight - 100, type: 'zombie2' },
             { x: 2200, y: scene.worldHeight - 100, type: 'zombie3' },
         ];
 
         const enemy_triggered = [
-            //{ x: 1800, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 1700, y: scene.worldHeight - 100, type: 'zombie2' },
             //{ x: 1300, y: scene.worldHeight - 100, type: 'zombie2' },
             //{ x: 1200, y: scene.worldHeight - 100, type: 'zombie2' },
             { x: 2400, y: scene.worldHeight - 100, type: 'zombie2' },
@@ -667,7 +793,7 @@ export class levels {
         beams.forEach(b => {
             this.setLights(scene, b.x, b.y, b.sx, b.sy, b.hue);
         });
-        scene.portal = new portal(scene,2400,scene.worldHeight - 328,'door9',250,400);
+
         //bgm
         playBGM(scene,'game_main',{
             loop:true,
@@ -690,6 +816,8 @@ export class levels {
             this.setPlatform(scene, p.x,p.y,p.texture, p.sx, p.sy);
         });
 
+        scene.portal = new portal(scene,2850,scene.worldHeight - 324,'lift door',250,400);
+
         const decorations = [
             { x: 900, y: scene.worldHeight - 420, texture: 'chart', sx: 500, sy: 300},
             { x: 480, y: scene.worldHeight - 202, texture: 'plant2', sx: 130, sy: 270},
@@ -710,10 +838,21 @@ export class levels {
 
         const enemies = [
             { x: 1400, y: scene.worldHeight - 370, type: 'boss' },
-            { x: 960, y: scene.worldHeight - 370, type: 'zombie2' },
+            //{ x: 960, y: scene.worldHeight - 370, type: 'zombie2' },
+            //{ x: 2060, y: scene.worldHeight - 370, type: 'zombie3' },
         ];
 
+        const enemy_triggered = [
+            //{ x: 1400, y: scene.worldHeight - 370, type: 'boss' },
+            //{ x: 960, y: scene.worldHeight - 370, type: 'zombie2' },
+            { x: 2060, y: scene.worldHeight - 370, type: 'zombie3' },
+        ];
 
+        scene.addTrigger(1000,()=>{
+            enemy_triggered.forEach(e => {
+                this.setEnemy(scene,e.x,e.y,e.type);
+            });
+        });
 
         enemies.forEach(e => {
             this.setEnemy(scene, e.x, e.y, e.type);
@@ -769,11 +908,20 @@ export class levels {
         });
 
         const enemies = [
-            { x: 1500, y: scene.worldHeight - 100, type: 'zombie1' },
-            { x: 1250, y: scene.worldHeight - 100, type: 'zombie3' },
+            { x: 1200, y: scene.worldHeight - 100, type: 'zombie1' },
+            { x: 850, y: scene.worldHeight - 100, type: 'zombie3' },
         ];
 
+        const enemy_triggered = [
+            { x: 1100, y: scene.worldHeight - 100, type: 'zombie1' },
+            { x: 1450, y: scene.worldHeight - 100, type: 'zombie3' },
+        ];
 
+        scene.addTrigger(1000,()=>{
+            enemy_triggered.forEach(e => {
+                this.setEnemy(scene,e.x,e.y,e.type);
+            });
+        });
 
         enemies.forEach(e => {
             this.setEnemy(scene, e.x, e.y, e.type);

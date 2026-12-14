@@ -35,5 +35,4 @@ document.fonts.load('16px "Press Start 2P"')
     .catch(console.error)
     .finally(() => {
         const game_instance = new Phaser.Game(config);
-        game_instance.scene.start('game',{level:9,hp:100});
     });
