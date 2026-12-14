@@ -15,7 +15,7 @@ export default class startmenu extends Phaser.Scene {
         const bg = this.add.image(cx, height / 2, 'startmenu').setDepth(-1);
         bg.setScale(Math.max(width / bg.width, height / bg.height));
 
-        this.titleText = this.add.text(cx, height * 0.3, 'Apocalypse \nRescue Mission', {
+        this.titleText = this.add.text(cx, height * 0.25, 'Apocalypse \nRescue Mission', {
             ...STYLE, fontSize: '70px', color: '#e7b602', align: 'center', lineSpacing: 15
         }).setOrigin(0.5).setDepth(21);
 
