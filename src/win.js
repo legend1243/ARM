@@ -11,18 +11,13 @@ export default class gameover extends Phaser.Scene {
     create() {
         const { width, height } = this.scale;
         const cx = width / 2;
-        this.cameras.main.setBackgroundColor('#60717d');
+        const bg = this.add.image(cx, height / 2, 'victory').setDepth(-1);
+        bg.setScale(Math.max(width / bg.width, height / bg.height));
+
         this.add.rectang
-        this.titleText = this.add.text(cx, height * 0.3, 'Apocalypse \nRescue Mission', {
-            ...STYLE, fontSize: '70px', color: '#881c1c', align: 'center', lineSpacing: 15
-        }).setOrigin(0.5).setDepth(21);
 
-        this.subText = this.add.text(300, height * 0.65, 'GAME OVER\nYOU LOSE', {
-            ...STYLE, fontSize: '50px', color: '#000000', align: 'center', lineSpacing: 15
-        }).setOrigin(0.5).setDepth(21);
-
-        this.subText2 = this.add.text(cx+300, height * 0.70, `Level : ${this.level}`, {
-            ...STYLE, fontSize: '30px', color: '#000000', align: 'center', lineSpacing: 15
+        this.subText2 = this.add.text(cx+300, height * 0.12, `Level : ${this.level}`, {
+            ...STYLE, fontSize: '30px', color: '#ffffff', align: 'center', lineSpacing: 15
         }).setOrigin(0.5).setDepth(21);
         makeButton(this, cx, height * 0.86, 'QUIT', () => {
             //this.sound.stopAll();

@@ -49,44 +49,44 @@ export default class lift extends Phaser.Scene {
         switch (this.level) {
             case 1:
                 this.addScientist(950, 520, 'oldscientist', 150, 275, 30, 'Edward Chin', 'male2');
-                this.addScientist(1150, 520, 'femalescientist', 150, 275, 20, 'Nina Lee', 'female2');
+                this.addScientist(1100, 520, 'femalescientist', 150, 275, 20, 'Nina Lee', 'female2');
                 break;
             case 2:
                 this.addScientist(950, 520, 'femalescientist', 150, 275, 30, 'Maya Chen', 'female1');
-                this.addScientist(1150, 520, 'malescientist', 150, 275, 30, 'Cave Johnson', 'male1');
+                this.addScientist(1100, 520, 'malescientist', 150, 275, 30, 'Cave Johnson', 'male1');
                 break;
             case 3:
                 this.addScientist(950, 520, 'malescientist', 150, 275, 30, 'Elias Ward', 'male3');
-                this.addScientist(1150, 520, 'oldscientist', 150, 275, 30, 'Marcus Hale', 'male2');
+                this.addScientist(1100, 520, 'oldscientist', 150, 275, 30, 'Marcus Hale', 'male2');
                 break;
             case 4:
                 this.addScientist(950, 520, 'oldscientist', 150, 275, 30, 'Theo Park', 'male2');
                 break;
             case 5:
                 this.addScientist(950, 520, 'malescientist', 150, 275, 30, 'Julian Cross', 'male1');
-                this.addScientist(1150, 520, 'femalescientist', 150, 275, 20, 'Amara Brooks', 'female4');
+                this.addScientist(1100, 520, 'femalescientist', 150, 275, 20, 'Amara Brooks', 'female4');
                 break;
             case 6:
                 this.addScientist(950, 520, 'femalescientist', 150, 275, 20, 'Zara Pratel', 'female3');
-                this.addScientist(1150, 520, 'malescientist', 150, 275, 30, 'Caleb Rhodes', 'male2');
-                this.addScientist(1350, 520, 'malescientist', 150, 275, 30, 'Felix Grant', 'male3');
+                this.addScientist(1100, 520, 'malescientist', 150, 275, 30, 'Caleb Rhodes', 'male2');
+                this.addScientist(1250, 520, 'malescientist', 150, 275, 30, 'Felix Grant', 'male3');
                 break;
             case 7:
                 this.addScientist(950, 520, 'oldscientist', 150, 275, 30, 'Owen Mercer', 'male1');
-                this.addScientist(1150, 520, 'malescientist', 150, 275, 30, 'Andrea Silva', 'male2');
+                this.addScientist(1100, 520, 'malescientist', 150, 275, 30, 'Andrea Silva', 'male2');
                 break;
             case 8:
                 this.addScientist(950, 520, 'femalescientist', 150, 275, 20, 'Tessa Morgan', 'female1');
-                this.addScientist(1150, 520, 'femalescientist', 150, 275, 30, 'Hannah Stone', 'female3');
-                this.addScientist(1350, 520, 'oldscientist', 150, 275, 30, 'Daniel Price', 'male3');
+                this.addScientist(1100, 520, 'femalescientist', 150, 275, 30, 'Hannah Stone', 'female3');
+                this.addScientist(1250, 520, 'oldscientist', 150, 275, 30, 'Daniel Price', 'male3');
                 break;
             case 9:
                 this.addScientist(950, 520, 'malescientist', 150, 275, 30, 'Idris Cole', 'male2');
-                this.addScientist(1150, 520, 'femalescientist', 150, 275, 30, 'Grace Tan', 'female2');
+                this.addScientist(1100, 520, 'femalescientist', 150, 275, 30, 'Grace Tan', 'female2');
                 break;
             case 10:
                 this.addScientist(950, 520, 'malescientist', 150, 275, 70, '20 scientists', 'male1');
-                this.addScientist(1150, 520, 'founder', 150, 275, 70, 'Victor Reeds, founder', 'male2');
+                this.addScientist(1100, 520, 'founder', 150, 275, 70, 'Victor Reeds, founder', 'male2');
                 break;
             default:
                 break;

@@ -114,7 +114,7 @@ export function load_images(scene) {
 
     scene.load.image('victory', './assets/image/victory.png');
     scene.load.image('gameover', './assets/image/gameover.png');
-    scene.load.image('startmenu', './assets/image/thumbnail.png');
+    scene.load.image('startmenu', './assets/image/startmenu.png');
     
 }
 

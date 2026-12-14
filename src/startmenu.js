@@ -16,12 +16,12 @@ export default class startmenu extends Phaser.Scene {
         bg.setScale(Math.max(width / bg.width, height / bg.height));
 
         this.titleText = this.add.text(cx, height * 0.3, 'Apocalypse \nRescue Mission', {
-            ...STYLE, fontSize: '70px', color: '#881c1c', align: 'center', lineSpacing: 15
+            ...STYLE, fontSize: '70px', color: '#e7b602', align: 'center', lineSpacing: 15
         }).setOrigin(0.5).setDepth(21);
 
         makeButton(this, cx, height * 0.75, 'START GAME', () => {
             this.scene.start('game', { level: 1 , player_hp:100});
-        }, { fontSize: '40px', color: '#ffffff' }).setDepth(21);
+        }, { fontSize: '40px', color: '#ffbf36' }).setDepth(21);
 
         this.tweens.add({
             targets: this.titleText,

@@ -282,7 +282,7 @@ export class puppet extends object {
         this.name = name;
         this.audio = audio;
         this.label = scene.add.text(this.body.center.x, this.body.center.y - sizeY/2-40, `${this.name}\nHP: ${this.value}`, {
-            ...STYLE, fontSize: '16px', color: '#ffffff96', align: 'center', lineSpacing: 15
+            ...STYLE, fontSize: '14px', color: '#ffffff96', align: 'center', lineSpacing: 15
         }).setOrigin(0.5).setDepth(21);
 
         this.setInteractive();
