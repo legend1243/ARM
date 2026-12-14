@@ -156,7 +156,7 @@ export class player extends object {
         this.hp -= damage;
         if (this.hp <= 0) {
             scene.shakeWorld(150, 0.15);
-            scene.scene.start('game', { level: scene.level, hp: 100 });
+            scene.scene.start('startmenu');
         }
     }
 }
@@ -268,20 +268,23 @@ export class crank extends object {
 }
 
 export class puppet extends object {
-    constructor(scene, x, y, texture, sizeX, sizeY) {
+    constructor(scene, x, y, texture, sizeX, sizeY, value, name, audio) {
         super(scene, x, y, texture, sizeX, sizeY, 1);
         this.sizeX = sizeX;
         this.sizeY = sizeY;
         this.body.setImmovable(true);
         this.body.setAllowGravity(false);
-
-        this.crank_label = scene.add.text(this.body.center.x, this.body.center.y + sizeY / 2, 'crank', {
+        this.value = value;
+        this.name = name;
+        this.audio = audio;
+        this.label = scene.add.text(this.body.center.x, this.body.center.y + sizeY / 2, 'crank', {
             ...STYLE, fontSize: '30px', color: '#000000', align: 'center', lineSpacing: 15
         }).setOrigin(0.5).setDepth(21);
 
         this.setInteractive();
         this.on('pointerover', () => {
             this.setDisplaySize(this.sizeX * 1.2, this.sizeY * 1.2)
+            
             this.crank_label.setVisible(false);
         });
         this.on('pointerout', () => {
@@ -541,7 +544,7 @@ export class portal extends object {
         }
         if(this.hp <=0){
             scene.shakeWorld(150, 0.15);
-            scene.scene.start('game', { level: scene.level+=1, hp: 100 });
+            scene.scene.start('game', { level: scene.level+=1, hp: scene.player.hp });
         }
         this.updateBar()
     }

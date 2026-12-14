@@ -43,5 +43,8 @@ export default class lift extends Phaser.Scene {
         this.hp_label.setText(`HP:${this.player_hp}`);
         this.level_indicate.setText(`Level\n${this.level}`);
     }
+    addScientist(){
+        
+    }
 
 }
