@@ -1,4 +1,4 @@
-import { player, platform, bullet, dummy, enemy, decoration } from "./objects.js";
+import { player, platform, bullet, dummy, enemy, decoration, portal } from "./objects.js";
 import { playBGM } from "./assets.js";
 export class levels {
     constructor(scene, level_id) {
@@ -667,7 +667,7 @@ export class levels {
         beams.forEach(b => {
             this.setLights(scene, b.x, b.y, b.sx, b.sy, b.hue);
         });
-
+        scene.portal = new portal(scene,2400,scene.worldHeight - 328,'door9',250,400);
         //bgm
         playBGM(scene,'game_main',{
             loop:true,

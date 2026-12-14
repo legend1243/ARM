@@ -26,13 +26,13 @@ export default class game extends Phaser.Scene {
         this.triggers = [];
 
 
-        this.level = 9;
+        //this.level = 9;
         this.levels = new levels(this, this.level);
 
         this.player = new player(this, 100, 100, 'player_left', 180, 280).setDepth(200);
         this.player.hp = this.player_hp;
         console.log(this.player_hp);
-        this.player.creative_mode = false;
+        this.player.creative_mode = true;
         this.bullet_group = this.physics.add.group();
 
         this.player.bullet_group = this.bullet_group;
@@ -136,6 +136,13 @@ export default class game extends Phaser.Scene {
         this.fpsText.setText(`FPS: ${fps}`);
     }
     manageHits() {
+        this.physics.add.overlap(
+            this.player,
+            this.portal,
+            ()=>{
+                this.portal.handleOUT(this,this.delta)
+            },
+        );
         this.physics.add.overlap(
             this.shoot_group,
             this.bullet_group,

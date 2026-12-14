@@ -337,7 +337,7 @@ export class enemy extends object {
         this.speed = 100;
         this.attackInterval = 1000;
         this.attackCounter = 1000;
-
+        this.jumpStrength = -500;
         this.bar_w = this.total_hp;
         this.hp_box = scene.add.rectangle(0, 0, this.bar_w + 6, 30, 0x000000).setDepth(300);
         this.hp_label = scene.add.rectangle(0, 0, this.bar_w, 24, 0x7d0101)
@@ -348,7 +348,7 @@ export class enemy extends object {
         this.hp -= damage;
         const hp = this.total_hp;
         this.flash = 300;
-        
+
         if (this.hp <= 0) {
             scene.shakeWorld(150, 0.15);
             scene.enemy_group.remove(this);
@@ -396,6 +396,9 @@ export class enemy extends object {
             case 2:
                 this.fastMove(player, delta);
                 break;
+            case 3:
+                this.smarterMove(player, delta);
+                break;
             default:
                 break;
         }
@@ -437,8 +440,9 @@ export class enemy extends object {
 
         const onGround = this.body.blocked.down || this.body.touching.down;
         const hitWall = this.body.blocked.left || this.body.blocked.right;
-        if (onGround && (dy <= -150 || hitWall)) {
-            this.setVelocityY(-450);
+        if (onGround && (dy <= -150 || hitWall || Math.floor(Math.random() * 100) <= 5)) {
+            this.setVelocityY(this.jumpStrength);
+            this.setVelocityX(dir * this.speed / 3);
         }
     }
     fastMove(player, delta) {
@@ -476,7 +480,79 @@ export class enemy extends object {
 
         // || this.body.touching.left || this.body.touching.right;
         if (onGround && (dy <= -150 || hitWall)) {
-            this.setVelocityY(-450);
+            this.setVelocityY(this.jumpStrength);
         }
+    }
+    smarterMove(player, delta) {
+
+        const standOff = 250;
+        const deadzone = 20;
+        const px = player.body.center.x;
+
+        const pdx = px - this.body.center.x;
+        const dy = player.body.center.y - this.body.center.y;
+        if (Math.abs(pdx) > 1200 || Math.abs(dy) > 300) {
+            this.setVelocityX(0);
+            return;
+        }
+
+        const targetX = px + player.velX * standOff;
+        const dx = targetX - this.body.center.x;
+
+        if (Math.abs(dx) < deadzone) {
+            this.setVelocityX(0);
+        } else {
+            this.setVelocityX(Math.sign(dx) * this.speed * 4);
+        }
+
+        this.setFlipX(pdx < 0);
+
+        const onGround = this.body.blocked.down || this.body.touching.down;
+        const hitWall = this.body.blocked.left || this.body.blocked.right;
+        if (onGround && (dy <= -150 || hitWall || Math.floor(Math.random() * 100) == 3)) {
+            this.setVelocityY(this.jumpStrength);
+        }
+    }
+}
+
+export class portal extends object {
+    constructor(scene, x, y, texture, sizeX, sizeY) {
+        super(scene, x, y, texture, sizeX, sizeY, 1);
+        this.body.setImmovable(true);
+        this.body.setAllowGravity(false);
+        this.setVelocity(0, 0);
+        this.total_hp = 60;
+        this.hp = this.total_hp;
+        this.bar_w = this.total_hp;
+        this.hp_box = scene.add.rectangle(0, 0, this.bar_w + 6, 30, 0x000000).setDepth(300);
+        this.hp_label = scene.add.rectangle(0, 0, this.bar_w, 24, 0x3deb34)
+            .setOrigin(0, 0.5).setDepth(301);
+        this.e = scene.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.E);
+        this.e_countdown = 0;
+        this.e_interval = 500;
+        this.updateBar();
+    }
+    handleOUT(scene,delta) {
+        console.log(this.e_countdown);
+        if (this.e.isDown && this.e_countdown <= 0) {
+            
+            this.e_countdown = this.e_interval;
+            this.hp-=20;
+
+        } else if(this.e.isUp && this.e_countdown>0 && this.e_countdown<=this.e_interval) {
+            this.e_countdown-=delta;
+        }
+        if(this.hp <=0){
+            scene.shakeWorld(150, 0.15);
+            scene.scene.start('game', { level: scene.level+=1, hp: 100 });
+        }
+        this.updateBar()
+    }
+    updateBar() {
+        const x = this.body.center.x;
+        const y = this.body.y - 30;
+        this.hp_box.setPosition(x, y);
+        this.hp_label.setPosition(x - this.bar_w / 2, y);
+        this.hp_label.width = Math.max(0, this.hp);
     }
 }

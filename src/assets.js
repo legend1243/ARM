@@ -132,6 +132,10 @@ export function playSfx(scene, key, config = {}) {
 }
 
 export function playBGM(scene, key, config = {}) {
+     if (scene.currentBGM) {
+        scene.currentBGM.stop();
+        scene.currentBGM.destroy();
+    }
 
     scene.currentBGM = scene.sound.add(key, config);
     scene.currentBGM.play();
