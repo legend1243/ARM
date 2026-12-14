@@ -29,10 +29,10 @@ const config = {
     },
     scene: [
         boot,
-        win,
         startmenu,
         game,
         gameover,
+        win,
         lift,
         pause,
         

@@ -887,9 +887,11 @@ export class levels {
         scene.background = scene.add.image(0, 0, 'level 11 bg').setOrigin(0, 0).setDepth(-100);
         scene.worldContainer.add(scene.background);
         scene.background.setDisplaySize(scene.worldWidth, scene.worldHeight);
-    
+
+        scene.portal = new portal(scene,2050,scene.worldHeight - 265,'helicopter',875,335);
+
         const platforms = [
-            { x: 2050, y: scene.worldHeight - 265, texture: 'helicopter', sx: 875, sy: 335},
+            //{ x: 2050, y: scene.worldHeight - 265, texture: 'helicopter', sx: 875, sy: 335},
         ];
         platforms.forEach(p=>{
             this.setPlatform(scene, p.x,p.y,p.texture, p.sx, p.sy);

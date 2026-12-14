@@ -23,7 +23,7 @@ export default class win extends Phaser.Scene {
         this.num_text = this.add.text(cx + 100, 80, `Scientist rescued : ${this.num}/21`, {
             ...STYLE, fontSize: '20px', color: '#ffffff', align: 'center', lineSpacing: 15
         }).setOrigin(0).setDepth(21);
-        this.founder = true;
+        
         if (this.founder == true) {
             this.founder_text = this.add.text(cx + 100, 110, 'You saved the founder,\nand left 20 scientists to die', {
                 ...STYLE, fontSize: '20px', color: '#ffffff', align: 'left', lineSpacing: 15
