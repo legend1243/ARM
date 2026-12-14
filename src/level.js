@@ -79,8 +79,8 @@ export class levels {
 
         const enemies = [
             { x: 1600, y: scene.worldHeight - 100, type: 'zombie2' },
-            { x: 1800, y: scene.worldHeight - 100, type: 'zombie1' },
-            { x: 1400, y: scene.worldHeight - 100, type: 'zombie1' },
+            //{ x: 1800, y: scene.worldHeight - 100, type: 'zombie1' },
+            //{ x: 1400, y: scene.worldHeight - 100, type: 'zombie1' },
             { x: 1900, y: scene.worldHeight - 100, type: 'zombie3' },
         ];
 
@@ -160,8 +160,8 @@ export class levels {
 
         const enemies = [
             { x: 700, y: scene.worldHeight - 100, type: 'zombie2' },
-            { x: 800, y: scene.worldHeight - 100, type: 'zombie2' },
-            { x: 1300, y: scene.worldHeight - 100, type: 'zombie1' },
+            //{ x: 800, y: scene.worldHeight - 100, type: 'zombie2' },
+            //{ x: 1300, y: scene.worldHeight - 100, type: 'zombie1' },
             { x: 1900, y: scene.worldHeight - 100, type: 'zombie2' },
             //{ x: 2400, y: scene.worldHeight - 100, type: 'zombie2' },
         ];
@@ -169,7 +169,7 @@ export class levels {
         const enemy_triggered = [
             { x: 1800, y: scene.worldHeight - 100, type: 'zombie2' },
             { x: 2000, y: scene.worldHeight - 100, type: 'zombie2' },
-            //{ x: 1300, y: scene.worldHeight - 100, type: 'zombie1' },
+            { x: 1300, y: scene.worldHeight - 100, type: 'zombie1' },
             //{ x: 1900, y: scene.worldHeight - 100, type: 'zombie2' },
             { x: 2400, y: scene.worldHeight - 100, type: 'zombie2' },
         ];
@@ -248,7 +248,7 @@ export class levels {
         ];
 
         const enemy_triggered = [
-            //{ x: 1600, y: scene.worldHeight - 400, type: 'zombie2' },
+            { x: 1600, y: scene.worldHeight - 400, type: 'zombie2' },
             //{ x: 760, y: scene.worldHeight - 100, type: 'zombie1' },
             { x: 790, y: scene.worldHeight - 100, type: 'zombie1' },
             { x: 1300, y: scene.worldHeight - 400, type: 'zombie1' },
@@ -327,7 +327,7 @@ export class levels {
             { x: 1600, y: scene.worldHeight - 400, type: 'zombie3' },
             { x: 900, y: scene.worldHeight - 400, type: 'zombie1' },
             //{ x: 820, y: scene.worldHeight - 400, type: 'zombie2' },
-            //{ x: 1300, y: scene.worldHeight - 400, type: 'zombie1' },
+            { x: 1300, y: scene.worldHeight - 400, type: 'zombie1' },
             { x: 2600, y: scene.worldHeight - 350, type: 'zombie2' },
             { x: 2700, y: scene.worldHeight - 350, type: 'zombie3' },
         ];
@@ -418,8 +418,8 @@ export class levels {
         ];
 
         const enemy_triggered = [
-            //{ x: 1800, y: scene.worldHeight - 400, type: 'zombie3' },
-            //{ x: 900, y: scene.worldHeight - 400, type: 'zombie1' },
+            { x: 1800, y: scene.worldHeight - 400, type: 'zombie3' },
+            { x: 900, y: scene.worldHeight - 400, type: 'zombie1' },
             { x: 820, y: scene.worldHeight - 400, type: 'zombie2' },
             { x: 1300, y: scene.worldHeight - 400, type: 'zombie2' },
             { x: 2640, y: scene.worldHeight - 350, type: 'zombie2' },
@@ -498,7 +498,7 @@ export class levels {
         });
 
         const enemies = [
-            { x: 1200, y: scene.worldHeight - 400, type: 'zombie3' },
+            { x: 500, y: scene.worldHeight - 400, type: 'zombie3' },
             { x: 800, y: scene.worldHeight - 400, type: 'zombie1' },
             { x: 820, y: scene.worldHeight - 400, type: 'zombie2' },
             { x: 1300, y: scene.worldHeight - 400, type: 'zombie2' },
@@ -507,9 +507,9 @@ export class levels {
         ];
 
         const enemy_triggered = [
-            //{ x: 1200, y: scene.worldHeight - 400, type: 'zombie3' },
+            { x: 2000, y: scene.worldHeight - 400, type: 'zombie3' },
             { x: 800, y: scene.worldHeight - 400, type: 'zombie1' },
-            //{ x: 820, y: scene.worldHeight - 400, type: 'zombie2' },
+            { x: 820, y: scene.worldHeight - 400, type: 'zombie2' },
             //{ x: 1300, y: scene.worldHeight - 400, type: 'zombie2' },
             { x: 2240, y: scene.worldHeight - 350, type: 'zombie2' },
             { x: 2300, y: scene.worldHeight - 350, type: 'zombie3' },
@@ -584,14 +584,14 @@ export class levels {
             { x: 1800, y: scene.worldHeight - 100, type: 'zombie2' },
             { x: 1300, y: scene.worldHeight - 100, type: 'zombie2' },
             //{ x: 2640, y: scene.worldHeight - 100, type: 'zombie1' },
-            //{ x: 2600, y: scene.worldHeight - 100, type: 'zombie3' },
-            //{ x: 2000, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 400, y: scene.worldHeight - 100, type: 'zombie3' },
+            { x: 700, y: scene.worldHeight - 100, type: 'zombie2' },
             //{ x: 2100, y: scene.worldHeight - 100, type: 'zombie3' },
             { x: 800, y: scene.worldHeight - 100, type: 'zombie2' },
         ];
 
         const enemy_triggered = [
-            //{ x: 1800, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 1800, y: scene.worldHeight - 100, type: 'zombie2' },
             //{ x: 1300, y: scene.worldHeight - 100, type: 'zombie2' },
             { x: 2640, y: scene.worldHeight - 100, type: 'zombie1' },
             { x: 2600, y: scene.worldHeight - 100, type: 'zombie3' },
@@ -668,14 +668,14 @@ export class levels {
         const enemies = [
             { x: 1800, y: scene.worldHeight - 100, type: 'zombie2' },
             { x: 1300, y: scene.worldHeight - 100, type: 'zombie2' },
-            //{ x: 1200, y: scene.worldHeight - 100, type: 'zombie2' },
-            { x: 700, y: scene.worldHeight - 100, type: 'zombie2' },
-            { x: 850, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 1200, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 600, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 450, y: scene.worldHeight - 100, type: 'zombie2' },
             //{ x: 800, y: scene.worldHeight - 100, type: 'zombie2' },
         ];
 
         const enemy_triggered = [
-            //{ x: 1800, y: scene.worldHeight - 100, type: 'zombie2' },
+            { x: 2200, y: scene.worldHeight - 100, type: 'zombie2' },
             //{ x: 1300, y: scene.worldHeight - 100, type: 'zombie2' },
             { x: 1200, y: scene.worldHeight - 100, type: 'zombie2' },
             { x: 2400, y: scene.worldHeight - 100, type: 'zombie2' },
@@ -770,7 +770,7 @@ export class levels {
             { x: 2400, y: scene.worldHeight - 100, type: 'zombie2' },
             { x: 2100, y: scene.worldHeight - 100, type: 'zombie2' },
             { x: 800, y: scene.worldHeight - 100, type: 'zombie2' },
-            //{ x: 2200, y: scene.worldHeight - 100, type: 'zombie3' },
+            { x: 2200, y: scene.worldHeight - 100, type: 'zombie3' },
         ];
 
         scene.addTrigger(1000,()=>{
@@ -920,7 +920,7 @@ export class levels {
             { x: 800, y: scene.worldHeight - 100, type: 'zombie2' },
             { x: 750, y: scene.worldHeight - 100, type: 'zombie2' },
             { x: 150, y: scene.worldHeight - 100, type: 'zombie2' },
-            { x: 2050, y: scene.worldHeight - 100, type: 'zombie2' },
+            //{ x: 2050, y: scene.worldHeight - 100, type: 'zombie2' },
         ];
 
         scene.addTrigger(1000,()=>{
