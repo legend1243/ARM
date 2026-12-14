@@ -92,7 +92,7 @@ export function load_images(scene) {
 
     //level 9
     scene.load.image('level 9 bg', './assets/image/level 9/level 9 bg.png');
-    scene.load.image('door lock9', './assets/image/level 9/doorlock.png');
+    scene.load.image('door lock9', './assets/image/level 9/door lock.png');
     scene.load.image('door9', './assets/image/level 9/door.png');
     scene.load.image('printer9', './assets/image/level 9/printer.png');
     scene.load.image('storeroom9', './assets/image/level 9/storeroom.png');
