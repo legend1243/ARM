@@ -12,7 +12,8 @@ export default class startmenu extends Phaser.Scene {
                 });
         const { width, height } = this.scale;
         const cx = width / 2;
-        this.cameras.main.setBackgroundColor('#60717d');
+        const bg = this.add.image(cx, height / 2, 'startmenu').setDepth(-1);
+        bg.setScale(Math.max(width / bg.width, height / bg.height));
 
         this.titleText = this.add.text(cx, height * 0.3, 'Apocalypse \nRescue Mission', {
             ...STYLE, fontSize: '70px', color: '#881c1c', align: 'center', lineSpacing: 15
