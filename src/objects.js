@@ -260,7 +260,7 @@ export class crank extends object {
             this.crank_label.setVisible(true);
         });
         this.on('pointerdown', () => {
-            
+            playSfx(scene, 'crank', { volume: 0.7 });
             this.handle.rotate(360,()=>{
                 this.selected = true;
                 console.log("hi");
@@ -282,7 +282,7 @@ export class puppet extends object {
         this.name = name;
         this.audio = audio;
         this.label = scene.add.text(this.body.center.x, this.body.center.y - sizeY/2-40, `${this.name}\nHP: ${this.value}`, {
-            ...STYLE, fontSize: '20px', color: '#ffffff96', align: 'center', lineSpacing: 15
+            ...STYLE, fontSize: '16px', color: '#ffffff96', align: 'center', lineSpacing: 15
         }).setOrigin(0.5).setDepth(21);
 
         this.setInteractive();

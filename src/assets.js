@@ -119,6 +119,14 @@ export function load_audio(scene) {
     scene.load.audio('jump', './assets/audio/jump.mp3');
     scene.load.audio('zombie', './assets/audio/zombie.mp3');
     scene.load.audio('game_main', './assets/music/game_main.mp3');
+    scene.load.audio('female1', './assets/audio/sound1.mp3');
+    scene.load.audio('male1', './assets/audio/sound2.mp3');
+    scene.load.audio('male2', './assets/audio/sound3.mp3');
+    scene.load.audio('female2', './assets/audio/sound4.mp3');
+    scene.load.audio('female3', './assets/audio/female3.mp3');
+    scene.load.audio('female4', './assets/audio/female4.mp3');
+    scene.load.audio('male3', './assets/audio/male3.mp3');
+    scene.load.audio('crank', './assets/audio/crank.mp3');
 }
 
 export function playSfx(scene, key, config = {}) {
