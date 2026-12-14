@@ -958,8 +958,8 @@ export class levels {
                 scene.enemy_array.push(e);
                 break;
             case 'boss':
-                e = new enemy(scene, x, y, 'boss', 306, 406, 750).setDepth(100);
-                e.atk = 50;
+                e = new enemy(scene, x, y, 'boss', 306, 406, 650).setDepth(100);
+                e.atk = 30;
                 e.sentient_level = 2;
                 scene.enemy_array.push(e);
                 break;
