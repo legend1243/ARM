@@ -111,7 +111,7 @@ export function load_images(scene) {
     //level 11
     scene.load.image('level 11 bg', './assets/image/level 11/level 11 bg.png');
     scene.load.image('helicopter', './assets/image/level 11/helicopter.png');
-
+    
     scene.load.image('victory', './assets/image/victory.png');
     scene.load.image('gameover', './assets/image/gameover.png');
     scene.load.image('startmenu', './assets/image/startmenu.png');
